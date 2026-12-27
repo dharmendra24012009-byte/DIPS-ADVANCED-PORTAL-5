@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Notices | DIPS</title>
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #263746; background: #fff; }
+
+    .header {
+      padding: 18px 6%; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 20px;
+      border-bottom: 1px solid #e1e8ef;
+    }
+    .brand { color: #168c91; font-size: 25px; font-weight: 800; }
+    .brand small { display: block; color: #718096; font-size: 11px; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    nav a { text-decoration: none; color: #263746; font-size: 14px; font-weight: 600; }
+    nav a:hover { color: #168c91; }
+
+    .hero {
+      padding: 75px 8%;
+      background: linear-gradient(110deg,#eaf7f8,#f3f8fc);
+    }
+    .eyebrow { color: #168c91; font-weight: 700; letter-spacing: 2px; }
+    h1 { font-size: 43px; margin: 12px 0; }
+    .hero p:last-child { color: #64748b; line-height: 1.8; max-width: 700px; }
+
+    .section { padding: 55px 8%; }
+    .section h2 { font-size: 29px; margin-bottom: 10px; }
+    .section-intro { color: #718096; margin-bottom: 30px; }
+
+    .notice-list { max-width: 950px; display: grid; gap: 18px; }
+    .notice {
+      display: flex; gap: 22px; padding: 23px;
+      border: 1px solid #e1e8ef; border-radius: 12px;
+      background: #fff;
+    }
+    .notice-date {
+      min-width: 75px; height: 75px; border-radius: 10px;
+      background: #eaf7f8; color: #168c91;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      font-weight: 800;
+    }
+    .notice-date span { font-size: 12px; }
+    .notice-content h3 { margin: 0 0 8px; color: #263746; }
+    .notice-content p { margin: 0; color: #718096; line-height: 1.7; }
+    .notice-tag {
+      display: inline-block; margin-top: 12px;
+      padding: 5px 10px; border-radius: 20px;
+      background: #edf4fa; color: #2879c7;
+      font-size: 12px; font-weight: 700;
+    }
+
+    .info {
+      padding: 30px; border-radius: 12px;
+      background: #f3f8fc; max-width: 950px;
+    }
+    .info p { color: #718096; line-height: 1.8; }
+
+    .footer {
+      background: #263746; color: white;
+      text-align: center; padding: 28px; line-height: 1.8;
+    }
+
+    @media(max-width:650px) {
+      h1 { font-size: 34px; }
+      .notice { gap: 13px; padding: 16px; }
+      .notice-date { min-width: 60px; height: 65px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="brand">
+    DIPS
+    <small>DELHI INTERNATIONAL PUBLIC SCHOOL</small>
+  </div>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="academics.html">Academics</a>
+    <a href="admissions.html">Admissions</a>
+    <a href="notices.html">Notices</a>
+    <a href="contact.html">Contact</a>
+    <a href="../../index.html">Portal Login</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">SCHOOL ANNOUNCEMENTS</p>
+  <h1>Notices & Latest Updates</h1>
+  <p>
+    Stay informed about school announcements, examination updates,
+    academic activities and important information.
+  </p>
+</section>
+
+<section class="section">
+  <h2>Latest School Notices</h2>
+  <p class="section-intro">
+    Important announcements for students and parents.
+  </p>
+
+  <div class="notice-list">
+
+    <article class="notice">
+      <div class="notice-date">
+        <strong>01</strong>
+        <span>JAN</span>
+      </div>
+      <div class="notice-content">
+        <h3>Welcome to the DIPS School Portal</h3>
+        <p>
+          Students and parents can use the school portal demo
+          to explore academic information and school services.
+        </p>
+        <span class="notice-tag">General Notice</span>
+      </div>
+    </article>
+
+    <article class="notice">
+      <div class="notice-date">
+        <strong>--</strong>
+        <span>DATE</span>
+      </div>
+      <div class="notice-content">
+        <h3>Examination Updates</h3>
+        <p>
+          Examination schedules and related announcements
+          will be published here.
+        </p>
+        <span class="notice-tag">Examination</span>
+      </div>
+    </article>
+
+    <article class="notice">
+      <div class="notice-date">
+        <strong>--</strong>
+        <span>DATE</span>
+      </div>
+      <div class="notice-content">
+        <h3>Academic Updates</h3>
+        <p>
+          Important academic information, syllabus updates
+          and learning announcements will appear here.
+        </p>
+        <span class="notice-tag">Academics</span>
+      </div>
+    </article>
+
+    <article class="notice">
+      <div class="notice-date">
+        <strong>--</strong>
+        <span>DATE</span>
+      </div>
+      <div class="notice-content">
+        <h3>School Circulars</h3>
+        <p>
+          School circulars and other important communications
+          will be shared through this notice section.
+        </p>
+        <span class="notice-tag">Circular</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="info">
+    <h2>Important Information</h2>
+    <p>
+      This is a demonstration notice page. During database integration,
+      notices published by authorised school administrators will
+      automatically appear here.
+    </p>
+    <p>
+      Students and parents will also be able to view relevant
+      announcements through their portal dashboard.
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>Delhi International Public School (DIPS)</strong>
+  <div>School Website & Management Portal Demo</div>
+  <div>© 2026 DIPS. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

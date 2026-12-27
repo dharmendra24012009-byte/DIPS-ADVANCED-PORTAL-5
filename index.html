@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIPS Advanced School | Home</title>
+<meta name="description" content="Delhi International Public School - Quality Education and Student Development.">
+
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/dashboard.css">
+<link rel="stylesheet" href="../../css/responsive.css">
+
+<style>
+:root {
+  --primary:#168c91;
+  --blue:#2879c7;
+  --dark:#263746;
+  --muted:#718096;
+  --light:#f1f5f8;
+  --border:#e1e8ef;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:Arial,sans-serif; color:var(--dark); line-height:1.6; background:#fff; }
+a { text-decoration:none; color:inherit; }
+
+.top-strip {
+  background:#263746; color:white; padding:9px 7%;
+  display:flex; justify-content:space-between; flex-wrap:wrap;
+  gap:8px; font-size:13px;
+}
+
+.navbar {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:15px 7%; background:white;
+  box-shadow:0 3px 15px rgba(0,0,0,.06);
+  position:sticky; top:0; z-index:100;
+}
+
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-logo {
+  width:48px; height:48px; border-radius:12px;
+  background:linear-gradient(135deg,var(--primary),var(--blue));
+  display:flex; align-items:center; justify-content:center;
+  color:white; font-size:25px; font-weight:bold;
+}
+.brand h2 { font-size:19px; line-height:1.2; }
+.brand small { color:var(--muted); font-size:11px; }
+
+.nav-links {
+  display:flex; align-items:center; gap:20px; list-style:none;
+}
+.nav-links a { font-size:14px; font-weight:600; }
+.nav-links a:hover { color:var(--primary); }
+.portal-btn {
+  background:var(--primary); color:white!important;
+  padding:10px 17px; border-radius:7px;
+}
+.menu-toggle {
+  display:none; border:0; background:none;
+  font-size:27px; cursor:pointer;
+}
+
+.hero {
+  min-height:490px; padding:75px 7%;
+  display:grid; grid-template-columns:1.2fr .8fr;
+  align-items:center; gap:40px;
+  background:linear-gradient(120deg,#e9f8f8,#edf5ff);
+}
+.hero-content h1 { font-size:48px; line-height:1.2; margin-bottom:20px; }
+.hero-content h1 span { color:var(--primary); }
+.hero-content p { color:#5e7080; max-width:570px; margin-bottom:28px; }
+.primary-btn {
+  display:inline-block; background:var(--primary); color:white;
+  padding:13px 24px; border-radius:7px; font-weight:bold;
+  margin:5px 8px 5px 0;
+}
+.primary-btn:hover { background:#10777b; }
+.secondary-btn {
+  display:inline-block; background:white; color:var(--primary);
+  padding:12px 23px; border:1px solid var(--primary);
+  border-radius:7px; font-weight:bold;
+}
+.hero-visual {
+  min-height:300px; border-radius:22px;
+  background:linear-gradient(145deg,#168c91,#2879c7);
+  display:flex; justify-content:center; align-items:center;
+  color:white; text-align:center; padding:30px;
+}
+.hero-visual .visual-icon { font-size:85px; margin-bottom:15px; }
+.hero-visual h2 { font-size:27px; }
+
+.section { padding:75px 7%; }
+.section-heading { text-align:center; margin-bottom:42px; }
+.section-heading h2 { font-size:32px; margin-bottom:10px; }
+.section-heading p { color:var(--muted); }
+
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:35px; align-items:center;
+}
+.about-panel {
+  padding:30px; background:#f4f9fb;
+  border-radius:15px; border:1px solid var(--border);
+}
+.about-panel h3 { font-size:23px; margin-bottom:14px; }
+.about-panel p { color:var(--muted); margin-bottom:12px; }
+
+.feature-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+}
+.feature-card {
+  background:white; border:1px solid var(--border);
+  border-radius:14px; padding:27px;
+  box-shadow:0 5px 20px rgba(0,0,0,.04);
+  transition:.25s;
+}
+.feature-card:hover { transform:translateY(-5px); }
+.feature-icon {
+  width:52px; height:52px; background:#e7f7f7;
+  color:var(--primary); border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:25px; margin-bottom:17px;
+}
+.feature-card h3 { margin-bottom:10px; font-size:19px; }
+.feature-card p { color:var(--muted); font-size:14px; margin-bottom:16px; }
+.feature-card a { color:var(--primary); font-weight:bold; font-size:14px; }
+
+.notice-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.notice-card {
+  padding:23px; border:1px solid var(--border);
+  border-radius:12px; background:white;
+}
+.notice-card h3 { font-size:17px; margin-bottom:9px; }
+.notice-card p { color:var(--muted); font-size:14px; }
+
+.admission-banner {
+  margin:20px 7% 70px; padding:45px; border-radius:17px;
+  background:linear-gradient(120deg,#168c91,#2879c7);
+  color:white; display:flex; justify-content:space-between;
+  align-items:center; gap:20px;
+}
+.admission-banner h2 { font-size:28px; margin-bottom:8px; }
+.admission-banner a {
+  padding:12px 22px; background:white; color:var(--primary);
+  border-radius:7px; font-weight:bold; white-space:nowrap;
+}
+
+.footer { background:#263746; color:white; padding:55px 7% 20px; }
+.footer-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:30px; margin-bottom:35px;
+}
+.footer h3 { margin-bottom:15px; }
+.footer p,.footer a { color:#c3d0d9; font-size:14px; }
+.footer a { display:block; margin-bottom:9px; }
+.footer-bottom {
+  border-top:1px solid #465765; padding-top:18px;
+  text-align:center; color:#c3d0d9; font-size:13px;
+}
+
+/* PORTAL LOGIN */
+#portal-login {
+  padding:75px 7%; background:#f1f6fa;
+  scroll-margin-top:80px;
+}
+.login-heading { text-align:center; margin-bottom:35px; }
+.login-heading h2 { font-size:32px; margin-bottom:8px; }
+.login-heading p { color:var(--muted); }
+
+.login-wrapper {
+  max-width:1000px; margin:auto;
+  display:grid; grid-template-columns:1fr 1fr;
+  background:white; border-radius:18px;
+  overflow:hidden; box-shadow:0 15px 45px rgba(35,65,90,.12);
+  border:1px solid var(--border);
+}
+.login-brand {
+  background:linear-gradient(145deg,#168c91,#2879c7);
+  color:white; padding:50px 35px;
+  display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+}
+.school-logo {
+  width:85px; height:85px; border-radius:22px;
+  background:white; color:var(--primary);
+  display:flex; align-items:center; justify-content:center;
+  font-size:43px; font-weight:bold; margin-bottom:22px;
+}
+.login-brand h2 { font-size:29px; }
+.login-brand p { opacity:.9; font-size:14px; }
+.welcome-text { margin-top:35px; font-size:24px; font-weight:bold; }
+
+.login-panel { padding:40px 35px; }
+.panel-title { font-size:25px; margin-bottom:5px; }
+.panel-subtitle { color:var(--muted); font-size:14px; margin-bottom:24px; }
+
+.login-options {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:8px; margin-bottom:25px;
+}
+.login-option {
+  border:1px solid var(--border); background:#f7fafc;
+  color:#526474; padding:11px 5px;
+  border-radius:7px; cursor:pointer; font-size:13px;
+  font-weight:bold;
+}
+.login-option.active {
+  background:var(--primary); color:white;
+  border-color:var(--primary);
+}
+
+.login-form { display:none; }
+.login-form.active { display:block; }
+.form-group { margin-bottom:17px; }
+.form-group label {
+  display:block; font-size:13px; font-weight:bold;
+  margin-bottom:7px;
+}
+.form-group input {
+  width:100%; padding:13px 14px;
+  border:1px solid #d9e2ea; border-radius:7px;
+  font-size:14px; outline:none; background:white;
+}
+.form-group input:focus { border-color:var(--primary); }
+
+.login-submit {
+  width:100%; border:0; padding:14px;
+  background:var(--primary); color:white;
+  border-radius:7px; font-size:15px;
+  font-weight:bold; cursor:pointer; margin-top:5px;
+}
+.login-submit:hover { background:#10777b; }
+
+.login-message {
+  display:none; padding:11px; border-radius:7px;
+  margin-top:15px; font-size:13px; text-align:center;
+}
+.login-message.error { display:block; background:#fff0f0; color:#c0392b; }
+.login-message.success { display:block; background:#eaf8ef; color:#218044; }
+
+.demo-note {
+  background:#f0f8fa; border:1px solid #d8eeee;
+  padding:13px; border-radius:8px; margin-top:20px;
+  font-size:12px; color:#526474;
+}
+.demo-note strong { color:var(--primary); }
+.login-bottom { text-align:center; margin-top:20px; font-size:13px; color:var(--muted); }
+
+@media(max-width:900px) {
+  .nav-links { gap:12px; }
+  .nav-links a { font-size:12px; }
+  .feature-grid,.notice-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:760px) {
+  .navbar { position:relative; }
+  .menu-toggle { display:block; }
+  .nav-links {
+    display:none; position:absolute; top:78px; left:0; right:0;
+    background:white; padding:20px 7%; flex-direction:column;
+    align-items:flex-start; box-shadow:0 10px 20px rgba(0,0,0,.08);
+  }
+  .nav-links.show { display:flex; }
+  .nav-links a { font-size:14px; }
+  .hero { grid-template-columns:1fr; padding:55px 7%; }
+  .hero-content h1 { font-size:36px; }
+  .about-grid { grid-template-columns:1fr; }
+  .admission-banner { flex-direction:column; align-items:flex-start; }
+  .login-wrapper { grid-template-columns:1fr; }
+  .login-brand { padding:35px 20px; }
+  .welcome-text { margin-top:18px; }
+}
+@media(max-width:520px) {
+  .top-strip { justify-content:center; text-align:center; }
+  .feature-grid,.notice-grid,.footer-grid { grid-template-columns:1fr; }
+  .hero-content h1 { font-size:31px; }
+  .section { padding:55px 6%; }
+  .admission-banner { margin:10px 6% 50px; padding:28px; }
+  #portal-login { padding:55px 5%; }
+  .login-panel { padding:30px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-strip">
+  <span>Welcome to Delhi International Public School</span>
+  <span>📞 +91 98765 43210 | ✉ info@dips.edu.in</span>
+</div>
+
+<nav class="navbar">
+  <a href="home.html" class="brand">
+    <div class="brand-logo">D</div>
+    <div>
+      <h2>DIPS ADVANCED</h2>
+      <small>Delhi International Public School</small>
+    </div>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="academics.html">Academics</a></li>
+    <li><a href="admissions.html">Admissions</a></li>
+    <li><a href="notices.html">Notices</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="#portal-login" class="portal-btn">Portal Login</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Building a <span>Better Future</span> Through Education.</h1>
+    <p>Welcome to Delhi International Public School. We believe in quality education, strong values, creativity and the overall development of every student.</p>
+    <a href="admissions.html" class="primary-btn">Apply for Admission</a>
+    <a href="about.html" class="secondary-btn">Explore School</a>
+  </div>
+  <div class="hero-visual">
+    <div>
+      <div class="visual-icon">🎓</div>
+      <h2>Learn Today, Lead Tomorrow</h2>
+      <p>Knowledge • Values • Excellence</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <h2>About Our School</h2>
+    <p>Discover what makes DIPS a place for learning and growth.</p>
+  </div>
+  <div class="about-grid">
+    <div>
+      <h2 style="font-size:30px;margin-bottom:15px;">Education That Helps Every Student Grow</h2>
+      <p style="color:#718096;margin-bottom:15px;">At Delhi International Public School, we focus on creating a positive and supportive learning environment where students can discover their abilities and develop confidence.</p>
+      <p style="color:#718096;margin-bottom:22px;">Our approach combines academic learning, practical knowledge, discipline, creativity and character development to prepare students for a bright future.</p>
+      <a href="about.html" class="primary-btn">Know More</a>
+    </div>
+    <div class="about-panel">
+      <h3>Our Vision</h3>
+      <p>To provide meaningful education that inspires students to become confident, responsible and capable individuals.</p>
+      <h3 style="margin-top:22px;">Our Mission</h3>
+      <p>To encourage curiosity, creativity, discipline and lifelong learning through a supportive educational environment.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#f7fafc;">
+  <div class="section-heading">
+    <h2>Explore DIPS</h2>
+    <p>Everything students and parents need in one place.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📚</div>
+      <h3>Academic Excellence</h3>
+      <p>Explore our academic programmes, curriculum and learning approach.</p>
+      <a href="academics.html">KNOW MORE →</a>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌟</div>
+      <h3>Student Development</h3>
+      <p>We encourage creativity, confidence, discipline and personal growth.</p>
+      <a href="about.html">KNOW MORE →</a>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💻</div>
+      <h3>Student Portal</h3>
+      <p>Access student dashboard, attendance, classwork and academic updates.</p>
+      <a href="#portal-login">OPEN PORTAL →</a>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👩‍🏫</div>
+      <h3>Teacher Support</h3>
+      <p>Teacher portal for classroom activities and student management.</p>
+      <a href="#portal-login">STAFF LOGIN →</a>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📝</div>
+      <h3>Admissions</h3>
+      <p>Learn about admission procedures and submit your enquiry.</p>
+      <a href="admissions.html">APPLY NOW →</a>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📢</div>
+      <h3>School Updates</h3>
+      <p>Stay informed about school notices, events and announcements.</p>
+      <a href="notices.html">VIEW UPDATES →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <h2>Latest School Updates</h2>
+    <p>Important announcements and information.</p>
+  </div>
+  <div class="notice-grid">
+    <div class="notice-card">
+      <h3>📢 Admission Enquiry</h3>
+      <p>Students and parents can visit the admission section to submit an enquiry.</p>
+    </div>
+    <div class="notice-card">
+      <h3>📚 Academic Information</h3>
+      <p>Explore academic programmes and learning information on our website.</p>
+    </div>
+    <div class="notice-card">
+      <h3>🔔 School Announcements</h3>
+      <p>Visit the notices page to stay updated with school announcements.</p>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:30px;">
+    <a href="notices.html" class="primary-btn">View All Notices</a>
+  </div>
+</section>
+
+<section class="admission-banner">
+  <div>
+    <h2>Give Your Child a Bright Future</h2>
+    <p>Take the first step towards quality education at DIPS.</p>
+  </div>
+  <a href="admissions.html">Admission Enquiry →</a>
+</section>
+
+<!-- LOGIN -->
+<section id="portal-login">
+  <div class="login-heading">
+    <h2>School Portal Login</h2>
+    <p>Select your account type and enter your login details.</p>
+  </div>
+
+  <div class="login-wrapper">
+    <div class="login-brand">
+      <div class="school-logo">D</div>
+      <h2>DIPS ADVANCED</h2>
+      <p>Delhi International Public School</p>
+      <div class="welcome-text">Welcome Back!</div>
+      <p style="margin-top:10px;">Your school, your learning, your future.</p>
+    </div>
+
+    <div class="login-panel">
+      <h2 class="panel-title">Sign In</h2>
+      <p class="panel-subtitle">Access your school dashboard.</p>
+
+      <div class="login-options">
+        <button type="button" class="login-option active" data-role="student">Student</button>
+        <button type="button" class="login-option" data-role="teacher">Teacher</button>
+        <button type="button" class="login-option" data-role="admin">Admin</button>
+      </div>
+
+      <form class="login-form active" id="studentLogin">
+        <div class="form-group">
+          <label for="studentClass">Class</label>
+          <input type="text" id="studentClass" placeholder="Enter your class" required>
+        </div>
+        <div class="form-group">
+          <label for="studentRoll">Roll Number</label>
+          <input type="text" id="studentRoll" placeholder="Enter roll number" required>
+        </div>
+        <div class="form-group">
+          <label for="studentMobile">Mobile Number</label>
+          <input type="tel" id="studentMobile" placeholder="Enter mobile number" required>
+        </div>
+        <button type="submit" class="login-submit">Login as Student</button>
+      </form>
+
+      <form class="login-form" id="teacherLogin">
+        <div class="form-group">
+          <label for="teacherId">Teacher ID</label>
+          <input type="text" id="teacherId" placeholder="Enter teacher ID" required>
+        </div>
+        <div class="form-group">
+          <label for="teacherPassword">Password</label>
+          <input type="password" id="teacherPassword" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="login-submit">Login as Teacher</button>
+      </form>
+
+      <form class="login-form" id="adminLogin">
+        <div class="form-group">
+          <label for="adminId">Admin ID</label>
+          <input type="text" id="adminId" placeholder="Enter admin ID" required>
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="login-submit">Login as Admin</button>
+      </form>
+
+      <div id="loginMessage" class="login-message"></div>
+
+      <div class="demo-note">
+        <strong>Demo Login Credentials</strong><br>
+        Student: Class 8 | Roll 21 | Mobile 9876543210<br>
+        Teacher: TCH1001 | Password: Teacher@123<br>
+        Admin: ADM1001 | Password: Admin@123
+      </div>
+
+      <div class="login-bottom">DIPS Advanced School Portal</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h3>DIPS ADVANCED</h3>
+      <p>Delhi International Public School is committed to providing quality education and helping every student build a bright future.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="home.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="academics.html">Academics</a>
+      <a href="admissions.html">Admissions</a>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="notices.html">School Notices</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="#portal-login">Portal Login</a>
+    </div>
+    <div>
+      <h3>Contact Us</h3>
+      <p>📞 +91 98765 43210</p>
+      <p>✉ info@dips.edu.in</p>
+      <p>Delhi, India</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 DIPS Advanced School. All Rights Reserved.</div>
+</footer>
+
+<script>
+(function () {
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
+      navLinks.classList.toggle("show");
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("show");
+      });
+    });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  const section = document.getElementById("portal-login");
+  if (!section) return;
+
+  const tabs = section.querySelectorAll(".login-option");
+  const forms = section.querySelectorAll(".login-form");
+  const message = document.getElementById("loginMessage");
+
+  function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "login-message " + type;
+  }
+
+  function clearMessage() {
+    message.textContent = "";
+    message.className = "login-message";
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      const role = tab.dataset.role;
+
+      tabs.forEach(function (item) {
+        item.classList.toggle("active", item === tab);
+      });
+
+      forms.forEach(function (form) {
+        form.classList.toggle("active", form.id === role + "Login");
+      });
+
+      clearMessage();
+    });
+  });
+
+  function saveSession(role, name, extras) {
+    localStorage.setItem("dips_demo_session", JSON.stringify({
+      role: role,
+      name: name,
+      loginTime: new Date().toISOString(),
+      extras: extras || {}
+    }));
+  }
+
+  document.getElementById("studentLogin").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const studentClass = document.getElementById("studentClass").value.trim();
+    const studentRoll = document.getElementById("studentRoll").value.trim();
+    const studentMobile = document.getElementById("studentMobile").value.trim();
+
+    if (studentClass === "8" && studentRoll === "21" && studentMobile === "9876543210") {
+      saveSession("student", "Demo Student", {
+        class: studentClass,
+        roll: studentRoll
+      });
+      showMessage("Login successful! Opening dashboard...", "success");
+      setTimeout(function () {
+        window.location.href = "../student/dashboard.html";
+      }, 700);
+    } else {
+      showMessage("Invalid student login details. Please try again.", "error");
+    }
+  });
+
+  document.getElementById("teacherLogin").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const id = document.getElementById("teacherId").value.trim();
+    const password = document.getElementById("teacherPassword").value;
+
+    if (id === "TCH1001" && password === "Teacher@123") {
+      saveSession("teacher", "Demo Teacher", { teacherId: id });
+      showMessage("Login successful! Opening dashboard...", "success");
+      setTimeout(function () {
+        window.location.href = "../teacher/dashboard.html";
+      }, 700);
+    } else {
+      showMessage("Invalid teacher ID or password.", "error");
+    }
+  });
+
+  document.getElementById("adminLogin").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const id = document.getElementById("adminId").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    if (id === "ADM1001" && password === "Admin@123") {
+      saveSession("admin", "Demo Admin", { adminId: id });
+      showMessage("Login successful! Opening dashboard...", "success");
+      setTimeout(function () {
+        window.location.href = "../admin/dashboard.html";
+      }, 700);
+    } else {
+      showMessage("Invalid admin ID or password.", "error");
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

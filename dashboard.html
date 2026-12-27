@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard | DIPS</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#F1F5F8;color:#263746;font-family:Arial,sans-serif}
+    .teacher-layout{display:flex;min-height:100vh}
+    .sidebar{width:250px;background:#fff;border-right:1px solid #E1E8EF;padding:24px 16px;flex-shrink:0}
+    .brand{padding:0 12px 25px;border-bottom:1px solid #E1E8EF}
+    .brand h2{margin:0;color:#168C91;font-size:25px}
+    .brand p{margin:5px 0 0;color:#718096;font-size:12px}
+    .nav-title{font-size:11px;color:#9AA8B6;font-weight:700;letter-spacing:1px;margin:25px 12px 10px}
+    .nav-link{display:block;padding:12px;border-radius:9px;text-decoration:none;color:#526477;font-size:14px;margin:4px 0}
+    .nav-link:hover,.nav-link.active{background:#DCEFF0;color:#168C91;font-weight:700}
+    .main-area{flex:1;min-width:0}
+    .topbar{height:76px;background:#fff;border-bottom:1px solid #E1E8EF;display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+    .topbar h3{margin:0;font-size:17px}
+    .profile{display:flex;align-items:center;gap:11px}
+    .avatar{width:39px;height:39px;background:#DCEFF0;color:#168C91;border-radius:50%;display:grid;place-items:center;font-weight:700}
+    .profile strong{display:block;font-size:13px}
+    .profile small{color:#718096;font-size:11px}
+    .content{padding:28px;max-width:1500px;margin:auto}
+    .welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:24px}
+    .welcome h1{font-size:26px;margin:0 0 7px}
+    .welcome p{margin:0;color:#718096;font-size:14px}
+    .date-label{background:#fff;border:1px solid #E1E8EF;padding:11px 15px;border-radius:9px;color:#526477;font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:23px}
+    .stat-card,.panel{background:#fff;border:1px solid #E1E8EF;border-radius:13px;padding:19px}
+    .stat-card small{color:#718096;font-size:13px}
+    .stat-card strong{display:block;font-size:27px;margin:10px 0 5px}
+    .stat-card span{font-size:12px;color:#168C91}
+    .dashboard-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-bottom:20px}
+    .panel h2{font-size:17px;margin:0 0 17px}
+    .panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+    .panel-heading h2{margin:0}
+    .view-link{font-size:12px;color:#168C91;text-decoration:none;font-weight:700}
+    .schedule-item{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #E1E8EF}
+    .schedule-item:last-child{border-bottom:0}
+    .time{min-width:105px;font-size:12px;color:#718096}
+    .schedule-info strong{display:block;font-size:14px;margin-bottom:4px}
+    .schedule-info small{color:#718096;font-size:12px}
+    .class-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .class-box{background:#F7FAFC;border:1px solid #E1E8EF;padding:15px;border-radius:10px}
+    .class-box strong{display:block;font-size:15px;margin-bottom:6px}
+    .class-box span{font-size:12px;color:#718096}
+    .progress-row{margin:18px 0}
+    .progress-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+    .progress-track{height:8px;background:#E9EFF4;border-radius:10px;overflow:hidden}
+    .progress-fill{height:100%;background:#168C91;border-radius:10px}
+    .quick-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+    .quick-link{display:block;text-decoration:none;background:#fff;border:1px solid #E1E8EF;border-radius:12px;padding:18px;color:#263746}
+    .quick-link:hover{border-color:#168C91;background:#F8FCFC}
+    .quick-link strong{display:block;font-size:14px;margin-bottom:7px}
+    .quick-link span{font-size:12px;color:#718096}
+    .notice-item{padding:12px 0;border-bottom:1px solid #E1E8EF}
+    .notice-item:last-child{border:0}
+    .notice-item strong{display:block;font-size:13px;margin-bottom:5px}
+    .notice-item small{color:#718096;font-size:12px}
+    .status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+    .pending{background:#FFF2DF;color:#B87520}
+    .approved{background:#DFF4E9;color:#24845D}
+    .footer{text-align:center;color:#8A98A8;font-size:12px;padding:22px}
+    @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.quick-links{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){
+      .teacher-layout{display:block}
+      .sidebar{width:100%;padding:14px;border-right:0;border-bottom:1px solid #E1E8EF}
+      .brand{padding:0 8px 12px}
+      .sidebar nav{display:flex;overflow-x:auto;gap:5px;padding-top:10px}
+      .nav-title{display:none}
+      .nav-link{white-space:nowrap;padding:10px}
+      .topbar{height:65px;padding:0 16px}
+      .content{padding:18px}
+      .stats{gap:10px}
+      .stat-card{padding:15px}
+      .stat-card strong{font-size:23px}
+      .class-list{grid-template-columns:1fr}
+      .time{min-width:90px}
+    }
+    @media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.quick-links{grid-template-columns:1fr 1fr}.welcome h1{font-size:22px}}
+  </style>
+</head>
+
+<body>
+<div class="teacher-layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>DIPS</h2>
+      <p>Teacher Management Portal</p>
+    </div>
+
+    <nav>
+      <div class="nav-title">MAIN MENU</div>
+      <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      <a href="my-classes.html" class="nav-link">My Classes</a>
+      <a href="attendance.html" class="nav-link">Attendance</a>
+      <a href="monthly-updates.html" class="nav-link">Monthly Updates</a>
+    </nav>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <h3>Teacher Dashboard</h3>
+      <div class="profile">
+        <div class="avatar">PS</div>
+        <div>
+          <strong>Priya Sharma</strong>
+          <small>Class Teacher</small>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <section class="welcome">
+        <div>
+          <h1>Welcome back, Priya!</h1>
+          <p>Here is your teaching overview and daily schedule.</p>
+        </div>
+        <div class="date-label" id="currentDate">Academic Session 2026–27</div>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card">
+          <small>Assigned Classes</small>
+          <strong>3</strong>
+          <span>Across your timetable</span>
+        </div>
+        <div class="stat-card">
+          <small>Total Students</small>
+          <strong>105</strong>
+          <span>Across assigned classes</span>
+        </div>
+        <div class="stat-card">
+          <small>Today's Classes</small>
+          <strong>3</strong>
+          <span>Scheduled periods</span>
+        </div>
+        <div class="stat-card">
+          <small>Attendance Rate</small>
+          <strong>94%</strong>
+          <span>Monthly overview</span>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Today's Timetable</h2>
+            <a href="my-classes.html" class="view-link">View Classes</a>
+          </div>
+
+          <div class="schedule-item">
+            <div class="time">09:00 – 09:45</div>
+            <div class="schedule-info">
+              <strong>Class 6 – Science</strong>
+              <small>Section A · Room 106</small>
+            </div>
+          </div>
+
+          <div class="schedule-item">
+            <div class="time">10:00 – 10:45</div>
+            <div class="schedule-info">
+              <strong>Class 7 – Biology</strong>
+              <small>Section A · Room 207</small>
+            </div>
+          </div>
+
+          <div class="schedule-item">
+            <div class="time">11:00 – 11:45</div>
+            <div class="schedule-info">
+              <strong>Class 8 – Science</strong>
+              <small>Section A · Room 208</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>My Assigned Classes</h2>
+          <div class="class-list">
+            <div class="class-box">
+              <strong>Class 6 – A</strong>
+              <span>Science · 35 Students</span>
+            </div>
+            <div class="class-box">
+              <strong>Class 7 – A</strong>
+              <span>Biology · 36 Students</span>
+            </div>
+            <div class="class-box">
+              <strong>Class 8 – A</strong>
+              <span>Science · 34 Students</span>
+            </div>
+          </div>
+          <p style="margin:17px 0 0">
+            <a href="my-classes.html" class="view-link">Manage assigned classes →</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="panel">
+          <h2>Monthly Academic Progress</h2>
+
+          <div class="progress-row">
+            <div class="progress-label">
+              <span>Class 6 – Syllabus</span><strong>80%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:80%"></div></div>
+          </div>
+
+          <div class="progress-row">
+            <div class="progress-label">
+              <span>Class 7 – Syllabus</span><strong>75%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:75%"></div></div>
+          </div>
+
+          <div class="progress-row">
+            <div class="progress-label">
+              <span>Class 8 – Syllabus</span><strong>85%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:85%"></div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Monthly Update Status</h2>
+            <a href="monthly-updates.html" class="view-link">Open</a>
+          </div>
+
+          <div class="schedule-item">
+            <div class="schedule-info">
+              <strong>Class 6 – November</strong>
+              <small>Science progress report</small>
+            </div>
+            <span class="status approved">Approved</span>
+          </div>
+
+          <div class="schedule-item">
+            <div class="schedule-info">
+              <strong>Class 7 – November</strong>
+              <small>Biology progress report</small>
+            </div>
+            <span class="status pending">Pending</span>
+          </div>
+
+          <p class="muted">Submit your latest monthly progress updates for review.</p>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom:20px">
+        <div class="panel-heading">
+          <h2>Quick Access</h2>
+        </div>
+
+        <div class="quick-links">
+          <a href="my-classes.html" class="quick-link">
+            <strong>My Classes</strong>
+            <span>View class details and roster</span>
+          </a>
+          <a href="attendance.html" class="quick-link">
+            <strong>Mark Attendance</strong>
+            <span>Manage daily attendance</span>
+          </a>
+          <a href="monthly-updates.html" class="quick-link">
+            <strong>Monthly Updates</strong>
+            <span>Submit student progress</span>
+          </a>
+          <a href="attendance.html#leave" class="quick-link">
+            <strong>Leave Application</strong>
+            <span>Apply for teacher leave</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>School Announcements</h2>
+        <div class="notice-item">
+          <strong>Monthly Academic Review</strong>
+          <small>Teachers should submit monthly progress reports for their assigned classes.</small>
+        </div>
+        <div class="notice-item">
+          <strong>Attendance Records</strong>
+          <small>Please maintain accurate daily attendance records.</small>
+        </div>
+        <div class="notice-item">
+          <strong>Academic Session 2026–27</strong>
+          <small>Continue updating syllabus and classroom activities regularly.</small>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">© 2026 DIPS School Management Portal · Teacher Panel</footer>
+  </main>
+</div>
+
+<script>
+  const dateElement = document.getElementById("currentDate");
+
+  dateElement.textContent = new Date().toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+</script>
+</body>
+</html>

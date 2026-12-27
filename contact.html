@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | DIPS</title>
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #263746; background: white; }
+
+    .header {
+      padding: 18px 6%; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 20px;
+      border-bottom: 1px solid #e1e8ef;
+    }
+    .brand { color: #168c91; font-size: 25px; font-weight: 800; }
+    .brand small { display: block; color: #718096; font-size: 11px; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    nav a { text-decoration: none; color: #263746; font-size: 14px; font-weight: 600; }
+    nav a:hover { color: #168c91; }
+
+    .hero {
+      padding: 75px 8%;
+      background: linear-gradient(110deg,#eaf7f8,#f3f8fc);
+    }
+    .eyebrow { color: #168c91; font-weight: 700; letter-spacing: 2px; }
+    h1 { font-size: 43px; margin: 12px 0; }
+    .hero p:last-child { color: #64748b; line-height: 1.8; max-width: 700px; }
+
+    .section { padding: 55px 8%; }
+    .contact-grid {
+      display: grid; grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px; align-items: start;
+    }
+    .contact-info, .contact-form {
+      padding: 28px; border: 1px solid #e1e8ef;
+      border-radius: 12px; background: #fff;
+    }
+    .contact-info { background: #f7fafc; }
+    .contact-info h2, .contact-form h2 { margin-top: 0; }
+    .info-item { padding: 15px 0; border-bottom: 1px solid #e1e8ef; }
+    .info-item:last-child { border-bottom: 0; }
+    .info-item h3 { color: #168c91; font-size: 15px; }
+    .info-item p { color: #718096; line-height: 1.7; margin-bottom: 0; }
+
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 17px; }
+    label { font-size: 14px; font-weight: 600; }
+    input, textarea {
+      width: 100%; padding: 13px; border: 1px solid #d8e1e9;
+      border-radius: 7px; font: inherit; color: #263746;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus {
+      outline: 2px solid #b8e3e3; border-color: #168c91;
+    }
+    button {
+      padding: 14px 24px; background: #168c91; color: white;
+      border: 0; border-radius: 7px; font-weight: 700;
+      font-size: 15px; cursor: pointer;
+    }
+    button:hover { background: #11777b; }
+    .note { font-size: 12px; color: #718096; line-height: 1.6; margin-top: 14px; }
+    .footer {
+      background: #263746; color: white;
+      text-align: center; padding: 28px; line-height: 1.8;
+    }
+
+    @media(max-width:750px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="brand">
+    DIPS
+    <small>DELHI INTERNATIONAL PUBLIC SCHOOL</small>
+  </div>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="academics.html">Academics</a>
+    <a href="admissions.html">Admissions</a>
+    <a href="notices.html">Notices</a>
+    <a href="contact.html">Contact</a>
+    <a href="../../index.html">Portal Login</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">GET IN TOUCH</p>
+  <h1>Contact DIPS</h1>
+  <p>
+    Have a question about admissions, academics or school information?
+    Send us an inquiry through the contact form.
+  </p>
+</section>
+
+<section class="section">
+  <div class="contact-grid">
+
+    <div class="contact-info">
+      <h2>Contact Information</h2>
+      <p style="color:#718096;line-height:1.7;">
+        School contact details can be added here after the
+        official information is confirmed.
+      </p>
+
+      <div class="info-item">
+        <h3>School Address</h3>
+        <p>[Add Official School Address]</p>
+      </div>
+
+      <div class="info-item">
+        <h3>Phone Number</h3>
+        <p>[Add Official Contact Number]</p>
+      </div>
+
+      <div class="info-item">
+        <h3>Email Address</h3>
+        <p>[Add Official School Email]</p>
+      </div>
+
+      <div class="info-item">
+        <h3>Office Hours</h3>
+        <p>[Add Official School Office Hours]</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+
+      <form id="contactForm">
+        <div class="field">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Mobile Number</label>
+          <input type="tel" id="phone" name="phone"
+                 pattern="[0-9]{10}" maxlength="10">
+        </div>
+
+        <div class="field">
+          <label for="subject">Subject *</label>
+          <input type="text" id="subject" name="subject" required>
+        </div>
+
+        <div class="field">
+          <label for="message">Your Message *</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <button type="submit">Send Message</button>
+      </form>
+
+      <p class="note">
+        Demo form: message submission will be connected to the
+        school management system during database integration.
+        Do not enter real personal information in this demo.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>Delhi International Public School (DIPS)</strong>
+  <div>School Website & Management Portal Demo</div>
+  <div>© 2026 DIPS. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

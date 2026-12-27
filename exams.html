@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exams & Marks | DIPS Student Portal</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#F1F5F8;color:#263746;font-family:Arial,sans-serif}
+    .layout{display:flex;min-height:100vh}
+    .sidebar{width:245px;background:#fff;border-right:1px solid #E1E8EF;padding:24px 15px;flex-shrink:0}
+    .brand{padding:0 12px 22px;border-bottom:1px solid #E1E8EF}
+    .brand h2{margin:0;color:#168C91;font-size:25px}
+    .brand p{font-size:12px;color:#718096;margin:5px 0 0}
+    .nav-title{font-size:11px;color:#9AA8B6;font-weight:700;margin:25px 12px 10px}
+    .nav-link{display:block;padding:12px 13px;border-radius:9px;text-decoration:none;color:#526477;font-size:14px;margin:4px 0}
+    .nav-link:hover,.nav-link.active{background:#DCEFF0;color:#168C91;font-weight:700}
+    .main{flex:1;min-width:0}
+    .topbar{height:72px;background:#fff;border-bottom:1px solid #E1E8EF;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+    .topbar h3{margin:0;font-size:17px}
+    .profile{display:flex;align-items:center;gap:10px}
+    .avatar{width:39px;height:39px;background:#DCEFF0;color:#168C91;border-radius:50%;display:grid;place-items:center;font-weight:700}
+    .profile strong{font-size:13px;display:block}
+    .profile small{font-size:11px;color:#718096}
+    .content{padding:28px;max-width:1450px;margin:auto}
+    .heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:23px}
+    .heading h1{font-size:26px;margin:0 0 7px}
+    .muted{color:#718096;font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+    .stat,.card{background:#fff;border:1px solid #E1E8EF;border-radius:13px;padding:20px}
+    .stat span{font-size:13px;color:#718096}
+    .stat strong{display:block;font-size:25px;margin:10px 0 5px}
+    .stat small{font-size:12px;color:#168C91}
+    .card{margin-bottom:19px}
+    .card-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+    .card-heading h2{font-size:17px;margin:0}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:620px}
+    th,td{text-align:left;padding:14px;border-bottom:1px solid #E1E8EF;font-size:13px}
+    th{background:#F1F5F8;color:#526477}
+    td{color:#526477}
+    .badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+    .complete{background:#DFF4E9;color:#24845D}
+    .upcoming{background:#FFF2DF;color:#B87520}
+    .grade{background:#DCEFF0;color:#168C91}
+    .progress{height:8px;background:#E9EFF4;border-radius:20px;overflow:hidden;margin-top:8px}
+    .progress div{height:100%;background:#168C91;border-radius:20px}
+    .subject-row{display:grid;grid-template-columns:120px 1fr 45px;align-items:center;gap:12px;margin:17px 0;font-size:13px}
+    .subject-row strong{text-align:right}
+    .exam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .exam-card{border:1px solid #E1E8EF;border-radius:11px;padding:17px}
+    .exam-card h3{font-size:15px;margin:0 0 8px}
+    .exam-card p{font-size:12px;color:#718096;margin:6px 0}
+    .exam-card strong{display:block;font-size:21px;margin:13px 0 8px;color:#168C91}
+    .info-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #E1E8EF;font-size:13px}
+    .info-row:last-child{border:0}
+    .info-row span{color:#718096}
+    .note{background:#F2FAFA;border:1px solid #DCEFF0;border-radius:10px;padding:15px;color:#526477;font-size:13px;line-height:1.6}
+    .footer{text-align:center;padding:22px;color:#8A98A8;font-size:12px}
+    @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.exam-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:750px){
+      .layout{display:block}
+      .sidebar{width:100%;padding:13px;border:0;border-bottom:1px solid #E1E8EF}
+      .brand{padding:0 8px 12px}
+      .sidebar nav{display:flex;overflow-x:auto;gap:5px;padding-top:10px}
+      .nav-title{display:none}
+      .nav-link{white-space:nowrap;padding:10px}
+      .topbar{height:65px;padding:0 15px}
+      .content{padding:17px}
+    }
+    @media(max-width:520px){.exam-grid{grid-template-columns:1fr}.subject-row{grid-template-columns:85px 1fr 35px;gap:8px}.stat{padding:13px}.stat strong{font-size:21px}}
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>DIPS</h2>
+      <p>Student & Parent Portal</p>
+    </div>
+    <nav>
+      <div class="nav-title">STUDENT MENU</div>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="attendance.html" class="nav-link">Attendance</a>
+      <a href="fees.html" class="nav-link">Fees</a>
+      <a href="exams.html" class="nav-link active">Exams & Marks</a>
+      <a href="syllabus.html" class="nav-link">Syllabus</a>
+      <a href="classwork.html" class="nav-link">Classwork</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h3>Exams & Academic Results</h3>
+      <div class="profile">
+        <div class="avatar">AM</div>
+        <div><strong>Aarav Mehta</strong><small>Class 6 - A</small></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="heading">
+        <div>
+          <h1>Exams & Marks</h1>
+          <div class="muted">View examination schedule, marks and academic performance.</div>
+        </div>
+        <div class="muted">Academic Session 2026–27</div>
+      </div>
+
+      <section class="stats">
+        <div class="stat">
+          <span>Overall Percentage</span>
+          <strong>86.4%</strong>
+          <small>Current academic record</small>
+        </div>
+        <div class="stat">
+          <span>Overall Grade</span>
+          <strong>A</strong>
+          <small>Very Good</small>
+        </div>
+        <div class="stat">
+          <span>Exams Completed</span>
+          <strong>2</strong>
+          <small>Out of 4 scheduled</small>
+        </div>
+        <div class="stat">
+          <span>Next Examination</span>
+          <strong style="font-size:19px">12 Jan</strong>
+          <small>Annual Examination</small>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Upcoming Examination</h2>
+          <span class="badge upcoming">Upcoming</span>
+        </div>
+        <div class="exam-grid">
+          <div class="exam-card">
+            <h3>Annual Examination</h3>
+            <p>Examination begins</p>
+            <strong>12 Jan 2027</strong>
+            <p>Academic Year 2026–27</p>
+          </div>
+          <div class="exam-card">
+            <h3>Admit Card</h3>
+            <p>Availability</p>
+            <strong style="font-size:17px">Coming Soon</strong>
+            <p>Contact school office for updates.</p>
+          </div>
+          <div class="exam-card">
+            <h3>Exam Preparation</h3>
+            <p>Syllabus progress</p>
+            <strong>75%</strong>
+            <div class="progress"><div style="width:75%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Latest Examination Result</h2>
+          <span class="badge complete">Result Published</span>
+        </div>
+
+        <div class="info-row"><span>Examination</span><strong>Half-Yearly Examination</strong></div>
+        <div class="info-row"><span>Result Date</span><strong>20 October 2026</strong></div>
+        <div class="info-row"><span>Total Marks</span><strong>432 / 500</strong></div>
+        <div class="info-row"><span>Percentage</span><strong>86.4%</strong></div>
+        <div class="info-row"><span>Overall Grade</span><strong><span class="badge grade">A Grade</span></strong></div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Subject-wise Marks</h2>
+          <span class="muted">Half-Yearly Examination</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Maximum Marks</th>
+                <th>Obtained Marks</th>
+                <th>Percentage</th>
+                <th>Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>English</td><td>100</td><td>86</td><td>86%</td><td><span class="badge grade">A</span></td></tr>
+              <tr><td>Mathematics</td><td>100</td><td>91</td><td>91%</td><td><span class="badge grade">A+</span></td></tr>
+              <tr><td>Science</td><td>100</td><td>88</td><td>88%</td><td><span class="badge grade">A</span></td></tr>
+              <tr><td>Social Studies</td><td>100</td><td>82</td><td>82%</td><td><span class="badge grade">A</span></td></tr>
+              <tr><td>Hindi</td><td>100</td><td>85</td><td>85%</td><td><span class="badge grade">A</span></td></tr>
+              <tr><td><strong>Total</strong></td><td><strong>500</strong></td><td><strong>432</strong></td><td><strong>86.4%</strong></td><td><span class="badge grade">A</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Subject Performance Overview</h2>
+          <span class="muted">Marks obtained</span>
+        </div>
+
+        <div class="subject-row">
+          <span>English</span>
+          <div class="progress"><div style="width:86%"></div></div>
+          <strong>86%</strong>
+        </div>
+        <div class="subject-row">
+          <span>Mathematics</span>
+          <div class="progress"><div style="width:91%"></div></div>
+          <strong>91%</strong>
+        </div>
+        <div class="subject-row">
+          <span>Science</span>
+          <div class="progress"><div style="width:88%"></div></div>
+          <strong>88%</strong>
+        </div>
+        <div class="subject-row">
+          <span>Social Studies</span>
+          <div class="progress"><div style="width:82%"></div></div>
+          <strong>82%</strong>
+        </div>
+        <div class="subject-row">
+          <span>Hindi</span>
+          <div class="progress"><div style="width:85%"></div></div>
+          <strong>85%</strong>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Examination History</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Examination</th>
+                <th>Date / Period</th>
+                <th>Maximum Marks</th>
+                <th>Obtained</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Unit Test 1</td>
+                <td>July 2026</td>
+                <td>250</td>
+                <td>211</td>
+                <td><span class="badge complete">Completed</span></td>
+              </tr>
+              <tr>
+                <td>Half-Yearly</td>
+                <td>October 2026</td>
+                <td>500</td>
+                <td>432</td>
+                <td><span class="badge complete">Result Published</span></td>
+              </tr>
+              <tr>
+                <td>Unit Test 2</td>
+                <td>December 2026</td>
+                <td>250</td>
+                <td>—</td>
+                <td><span class="badge upcoming">Upcoming</span></td>
+              </tr>
+              <tr>
+                <td>Annual Examination</td>
+                <td>January 2027</td>
+                <td>500</td>
+                <td>—</td>
+                <td><span class="badge upcoming">Upcoming</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="note">
+        <strong>Note:</strong> All student names, marks, grades and examination details on this page are fictional demo data. Actual results will be displayed after authorized school data integration.
+      </div>
+
+    </div>
+
+    <footer class="footer">© 2026 DIPS School Management Portal · Student Panel</footer>
+  </main>
+</div>
+</body>
+</html>

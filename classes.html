@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIPS | Classes Management</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f1f5f8;color:#263746}
+button,input,select{font:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#fff;border-right:1px solid #e1e8ef;padding:25px 16px;flex-shrink:0}
+.brand{font-size:24px;font-weight:800;color:#168c91;padding:8px 12px}
+.brand small{display:block;font-size:11px;color:#718096;font-weight:500;margin-top:5px}
+.nav-title{font-size:11px;color:#9aa8b5;margin:30px 12px 10px;text-transform:uppercase;letter-spacing:1px}
+.nav a{display:block;text-decoration:none;color:#526575;padding:12px;border-radius:8px;margin:4px 0;font-size:14px}
+.nav a:hover,.nav a.active{background:#e5f3f3;color:#168c91;font-weight:700}
+.main{flex:1;min-width:0;padding:28px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.topbar h1{font-size:25px}
+.topbar p{color:#718096;font-size:13px;margin-top:6px}
+.admin{background:#fff;padding:10px 15px;border-radius:9px;font-size:13px;border:1px solid #e1e8ef}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat{background:#fff;padding:20px;border:1px solid #e1e8ef;border-radius:12px}
+.stat span{font-size:12px;color:#718096}
+.stat strong{display:block;font-size:26px;margin-top:10px}
+.stat small{color:#168c91;font-size:11px}
+.panel{background:#fff;border:1px solid #e1e8ef;border-radius:12px;padding:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.panel-head h2{font-size:18px}
+.btn{border:0;border-radius:7px;padding:11px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.primary{background:#168c91;color:white}
+.secondary{background:#e8f1f5;color:#405768}
+.danger{background:#fff0f0;color:#c44d4d}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters input,.filters select{padding:11px;border:1px solid #dce4eb;border-radius:7px;background:#fff;outline:none;min-width:150px}
+.filters input{flex:1;min-width:200px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th{text-align:left;background:#f7f9fb;color:#718096;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:14px 12px}
+td{padding:14px 12px;border-bottom:1px solid #edf1f4;font-size:13px}
+.class-name{font-weight:700}
+.sub{font-size:11px;color:#8997a4;margin-top:4px}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;background:#e5f5ef;color:#21815e}
+.status.inactive{background:#fff0e7;color:#b76a32}
+.actions{display:flex;gap:6px}
+.actions button{padding:7px 9px;font-size:11px}
+.empty{text-align:center;padding:35px;color:#718096}
+.modal-bg{display:none;position:fixed;inset:0;background:#172b3b88;z-index:5;align-items:center;justify-content:center;padding:15px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;width:100%;max-width:650px;max-height:90vh;overflow:auto;border-radius:13px;padding:24px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{border:0;background:#edf2f5;border-radius:50%;width:32px;height:32px;cursor:pointer}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:7px}
+.field input,.field select{width:100%;padding:11px;border:1px solid #dce4eb;border-radius:7px;outline:none}
+.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.detail{background:#f5f8fa;padding:14px;border-radius:8px}
+.detail span{display:block;font-size:11px;color:#718096;margin-bottom:6px}
+.detail strong{font-size:14px}
+.toast{position:fixed;bottom:20px;right:20px;background:#263746;color:#fff;padding:13px 18px;border-radius:8px;display:none;z-index:10;font-size:13px}
+@media(max-width:900px){.sidebar{width:190px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.sidebar{display:none}.main{padding:16px}.topbar h1{font-size:21px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:22px}.panel{padding:13px}.form-grid,.details{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">DIPS<small>ADVANCED SCHOOL PORTAL</small></div>
+<div class="nav-title">Main Menu</div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="students.html">Students</a>
+<a href="teachers.html">Teachers</a>
+<a class="active" href="classes.html">Classes</a>
+<a href="admissions.html">Admissions</a>
+<a href="notices.html">Notices</a>
+<a href="reports.html">Reports</a>
+</nav>
+<div class="nav-title">Website</div>
+<nav class="nav">
+<a href="../public/home.html">View Website</a>
+<a href="../../index.html">Login Page</a>
+</nav>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div><h1>Classes Management</h1><p>Manage classes, sections, class teachers and capacity.</p></div>
+<div class="admin">Administrator</div>
+</header>
+
+<section class="stats">
+<div class="stat"><span>Total Classes</span><strong id="totalClasses">0</strong><small>Class records</small></div>
+<div class="stat"><span>Total Sections</span><strong id="totalSections">0</strong><small>Across all classes</small></div>
+<div class="stat"><span>Total Students</span><strong id="totalStudents">0</strong><small>Demo enrollment count</small></div>
+<div class="stat"><span>Active Classes</span><strong id="activeClasses">0</strong><small>Currently active</small></div>
+</section>
+
+<section class="panel">
+<div class="panel-head">
+<h2>All Classes</h2>
+<button class="btn primary" onclick="openAdd()">+ Add New Class</button>
+</div>
+<div class="filters">
+<input id="search" placeholder="Search class, teacher or room..." oninput="render()">
+<select id="classFilter" onchange="render()">
+<option value="">All Classes</option>
+<option>Class 6</option><option>Class 7</option><option>Class 8</option>
+<option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option>
+</select>
+<select id="statusFilter" onchange="render()">
+<option value="">All Status</option><option>Active</option><option>Inactive</option>
+</select>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Class</th><th>Section</th><th>Class Teacher</th><th>Room</th><th>Students</th><th>Capacity</th><th>Status</th><th>Actions</th>
+</tr></thead>
+<tbody id="classRows"></tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+
+<div class="modal-bg" id="formModal">
+<div class="modal">
+<div class="modal-head"><h2 id="formTitle">Add New Class</h2><button class="close" onclick="closeModal()">✕</button></div>
+<form id="classForm">
+<input type="hidden" id="editId">
+<div class="form-grid">
+<div class="field"><label>Class Name *</label><select id="className" required><option value="">Select class</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
+<div class="field"><label>Section *</label><select id="section" required><option value="">Select section</option><option>A</option><option>B</option><option>C</option></select></div>
+<div class="field"><label>Class Teacher</label><input id="teacher" placeholder="Teacher name"></div>
+<div class="field"><label>Room Number</label><input id="room" placeholder="e.g. 201"></div>
+<div class="field"><label>Student Count</label><input id="students" type="number" min="0" placeholder="e.g. 35"></div>
+<div class="field"><label>Class Capacity</label><input id="capacity" type="number" min="1" placeholder="e.g. 40"></div>
+<div class="field"><label>Academic Session</label><input id="session" value="2026-27"></div>
+<div class="field"><label>Status</label><select id="status"><option>Active</option><option>Inactive</option></select></div>
+</div>
+<div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn primary">Save Class</button></div>
+</form>
+</div>
+</div>
+
+<div class="modal-bg" id="detailModal">
+<div class="modal">
+<div class="modal-head"><h2>Class Details</h2><button class="close" onclick="closeDetails()">✕</button></div>
+<div class="details" id="detailContent"></div>
+<div class="form-actions"><button class="btn secondary" onclick="closeDetails()">Close</button></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const starterClasses=[
+{id:1,className:"Class 6",section:"A",teacher:"Amit Verma",room:"101",students:32,capacity:40,session:"2026-27",status:"Active"},
+{id:2,className:"Class 6",section:"B",teacher:"Vikram Singh",room:"102",students:30,capacity:40,session:"2026-27",status:"Active"},
+{id:3,className:"Class 7",section:"A",teacher:"Priya Reddy",room:"103",students:35,capacity:40,session:"2026-27",status:"Active"},
+{id:4,className:"Class 8",section:"A",teacher:"Rahul Sharma",room:"201",students:38,capacity:40,session:"2026-27",status:"Active"},
+{id:5,className:"Class 9",section:"A",teacher:"Sneha Patel",room:"202",students:36,capacity:40,session:"2026-27",status:"Active"},
+{id:6,className:"Class 10",section:"A",teacher:"Rahul Sharma",room:"203",students:39,capacity:40,session:"2026-27",status:"Active"},
+{id:7,className:"Class 11",section:"A",teacher:"Neha Das",room:"301",students:28,capacity:35,session:"2026-27",status:"Active"},
+{id:8,className:"Class 12",section:"A",teacher:"Neha Das",room:"302",students:26,capacity:35,session:"2026-27",status:"Inactive"}
+];
+
+let classes;
+try{
+const saved=localStorage.getItem("dips_demo_classes");
+classes=saved?JSON.parse(saved):starterClasses;
+if(!Array.isArray(classes))classes=starterClasses;
+}catch{classes=starterClasses}
+
+function persist(){localStorage.setItem("dips_demo_classes",JSON.stringify(classes))}
+function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+const cf=document.getElementById("classFilter").value;
+const sf=document.getElementById("statusFilter").value;
+const filtered=classes.filter(c=>
+[c.className,c.section,c.teacher,c.room].join(" ").toLowerCase().includes(q)&&
+(!cf||c.className===cf)&&(!sf||c.status===sf)
+);
+document.getElementById("classRows").innerHTML=filtered.length?filtered.map(c=>`
+<tr>
+<td><div class="class-name">${safe(c.className)}</div><div class="sub">Session ${safe(c.session)}</div></td>
+<td>${safe(c.section)}</td><td>${safe(c.teacher||"—")}</td><td>${safe(c.room||"—")}</td>
+<td>${safe(c.students)}</td><td>${safe(c.capacity)}</td>
+<td><span class="status ${c.status==="Inactive"?"inactive":""}">${safe(c.status)}</span></td>
+<td><div class="actions">
+<button class="btn secondary" onclick="showDetails(${c.id})">View</button>
+<button class="btn secondary" onclick="editClass(${c.id})">Edit</button>
+<button class="btn danger" onclick="deleteClass(${c.id})">Delete</button>
+</div></td>
+</tr>`).join(""):`<tr><td colspan="8" class="empty">No classes found.</td></tr>`;
+
+document.getElementById("totalClasses").textContent=classes.length;
+document.getElementById("totalSections").textContent=new Set(classes.map(c=>c.className+"-"+c.section)).size;
+document.getElementById("totalStudents").textContent=classes.reduce((sum,c)=>sum+Number(c.students||0),0);
+document.getElementById("activeClasses").textContent=classes.filter(c=>c.status==="Active").length;
+}
+
+function openAdd(){
+document.getElementById("classForm").reset();
+document.getElementById("editId").value="";
+document.getElementById("session").value="2026-27";
+document.getElementById("formTitle").textContent="Add New Class";
+document.getElementById("formModal").classList.add("show");
+}
+function closeModal(){document.getElementById("formModal").classList.remove("show")}
+
+document.getElementById("classForm").addEventListener("submit",e=>{
+e.preventDefault();
+const id=document.getElementById("editId").value;
+const item={
+id:id?Number(id):Date.now(),
+className:document.getElementById("className").value,
+section:document.getElementById("section").value,
+teacher:document.getElementById("teacher").value.trim(),
+room:document.getElementById("room").value.trim(),
+students:Number(document.getElementById("students").value||0),
+capacity:Number(document.getElementById("capacity").value||40),
+session:document.getElementById("session").value.trim(),
+status:document.getElementById("status").value
+};
+if(item.students>item.capacity){notify("Student count cannot exceed class capacity.");return}
+if(classes.some(c=>c.className===item.className&&c.section===item.section&&c.id!==item.id)){
+notify("This class section already exists.");return
+}
+if(id){
+classes=classes.map(c=>c.id===item.id?item:c);
+notify("Class details updated.");
+}else{
+classes.unshift(item);
+notify("New class added.");
+}
+persist();render();closeModal();
+});
+
+function editClass(id){
+const c=classes.find(x=>x.id===id);if(!c)return;
+document.getElementById("editId").value=c.id;
+document.getElementById("className").value=c.className;
+document.getElementById("section").value=c.section;
+document.getElementById("teacher").value=c.teacher;
+document.getElementById("room").value=c.room;
+document.getElementById("students").value=c.students;
+document.getElementById("capacity").value=c.capacity;
+document.getElementById("session").value=c.session;
+document.getElementById("status").value=c.status;
+document.getElementById("formTitle").textContent="Edit Class";
+document.getElementById("formModal").classList.add("show");
+}
+
+function deleteClass(id){
+const c=classes.find(x=>x.id===id);if(!c)return;
+if(!confirm("Delete "+c.className+" - Section "+c.section+"?"))return;
+classes=classes.filter(x=>x.id!==id);
+persist();render();notify("Class record deleted.");
+}
+
+function showDetails(id){
+const c=classes.find(x=>x.id===id);if(!c)return;
+const fields=[
+["Class",c.className],["Section",c.section],["Class Teacher",c.teacher],
+["Room Number",c.room],["Students",c.students],["Capacity",c.capacity],
+["Academic Session",c.session],["Status",c.status]
+];
+document.getElementById("detailContent").innerHTML=fields.map(([a,b])=>
+`<div class="detail"><span>${safe(a)}</span><strong>${safe(b||"—")}</strong></div>`
+).join("");
+document.getElementById("detailModal").classList.add("show");
+}
+function closeDetails(){document.getElementById("detailModal").classList.remove("show")}
+function notify(message){
+const t=document.getElementById("toast");t.textContent=message;t.style.display="block";
+setTimeout(()=>t.style.display="none",2500);
+}
+render();
+</script>
+</body>
+</html>

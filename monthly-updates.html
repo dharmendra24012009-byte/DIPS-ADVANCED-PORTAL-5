@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Updates | DIPS Teacher Portal</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    .updates-page{padding:28px;color:#263746}
+    .page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:24px}
+    .page-heading h1{margin:0 0 6px;font-size:27px}
+    .muted{color:#718096;font-size:14px}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+    .stat-card,.form-card,.history-card{background:#fff;border:1px solid #E1E8EF;border-radius:14px;padding:20px}
+    .stat-card span{color:#718096;font-size:13px}
+    .stat-card strong{display:block;font-size:26px;margin-top:8px}
+    .form-card{margin-bottom:24px}
+    .form-card h2,.history-card h2{font-size:19px;margin:0 0 18px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:13px;font-weight:600;color:#526477}
+    .field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #DCE4EC;border-radius:8px;background:#fff;color:#263746;font:inherit}
+    .field textarea{min-height:90px;resize:vertical}
+    .primary-btn{background:#168C91;color:#fff;border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:600}
+    .secondary-btn{background:#EAF3F8;color:#2879C7;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:600;text-decoration:none}
+    .form-actions{display:flex;justify-content:flex-end;margin-top:20px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:700px}
+    th,td{text-align:left;padding:13px;border-bottom:1px solid #E1E8EF;font-size:13px}
+    th{background:#F1F5F8;color:#526477}
+    .status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+    .pending{background:#FFF2DF;color:#B87520}
+    .approved{background:#DFF4E9;color:#24845D}
+    .rejected{background:#FCE7E7;color:#C34C4C}
+    .message{margin-top:14px;font-size:13px;color:#168C91}
+    .empty{text-align:center;padding:25px;color:#718096}
+    @media(max-width:700px){.updates-page{padding:17px}.stats-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <main class="updates-page">
+    <div class="page-heading">
+      <div>
+        <h1>Monthly Student Updates</h1>
+        <div class="muted">Submit monthly academic progress for your assigned class.</div>
+      </div>
+      <a href="dashboard.html" class="secondary-btn">Back to Dashboard</a>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Total Submissions</span>
+        <strong id="totalSubmissions">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Pending Approval</span>
+        <strong id="pendingCount">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Approved Updates</span>
+        <strong id="approvedCount">0</strong>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <h2>Submit Monthly Progress</h2>
+
+      <form id="updateForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="className">Assigned Class</label>
+            <select id="className" required>
+              <option value="">Select class</option>
+              <option value="Class 6 - A">Class 6 - A</option>
+              <option value="Class 7 - A">Class 7 - A</option>
+              <option value="Class 8 - A">Class 8 - A</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="month">Month</label>
+            <select id="month" required>
+              <option value="">Select month</option>
+              <option>January</option><option>February</option>
+              <option>March</option><option>April</option>
+              <option>May</option><option>June</option>
+              <option>July</option><option>August</option>
+              <option>September</option><option>October</option>
+              <option>November</option><option>December</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="year">Academic Year</label>
+            <select id="year" required>
+              <option value="2026-27">2026–27</option>
+              <option value="2027-28">2027–28</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject" required>
+              <option value="">Select subject</option>
+              <option>Science</option>
+              <option>Biology</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="attendance">Class Attendance (%)</label>
+            <input type="number" id="attendance" min="0" max="100" placeholder="Example: 92" required>
+          </div>
+
+          <div class="field">
+            <label for="marks">Average Test Marks (%)</label>
+            <input type="number" id="marks" min="0" max="100" placeholder="Example: 85" required>
+          </div>
+
+          <div class="field">
+            <label for="syllabus">Syllabus Completed (%)</label>
+            <input type="number" id="syllabus" min="0" max="100" placeholder="Example: 75" required>
+          </div>
+
+          <div class="field">
+            <label for="classwork">Classwork Status</label>
+            <select id="classwork" required>
+              <option value="">Select status</option>
+              <option>Completed</option>
+              <option>In Progress</option>
+              <option>Needs Attention</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="practice">Practice Work Status</label>
+            <select id="practice" required>
+              <option value="">Select status</option>
+              <option>Completed</option>
+              <option>In Progress</option>
+              <option>Needs Attention</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="testName">Monthly Test / Assessment</label>
+            <input type="text" id="testName" placeholder="Example: Monthly Assessment 1">
+          </div>
+
+          <div class="field full">
+            <label for="remarks">Teacher Remarks</label>
+            <textarea id="remarks" placeholder="Write monthly academic observations and important updates..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Submit for Approval</button>
+        </div>
+        <div class="message" id="formMessage" role="status"></div>
+      </form>
+    </section>
+
+    <section class="history-card">
+      <h2>Submission History</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Month</th>
+              <th>Subject</th>
+              <th>Attendance</th>
+              <th>Marks</th>
+              <th>Syllabus</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="historyRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "dips_teacher_monthly_updates";
+
+    const demoUpdates = [
+      {
+        id: 1,
+        className: "Class 6 - A",
+        month: "November",
+        year: "2026-27",
+        subject: "Science",
+        attendance: 94,
+        marks: 82,
+        syllabus: 80,
+        classwork: "Completed",
+        practice: "In Progress",
+        testName: "Monthly Assessment 1",
+        remarks: "Good overall academic progress.",
+        status: "Approved"
+      },
+      {
+        id: 2,
+        className: "Class 7 - A",
+        month: "November",
+        year: "2026-27",
+        subject: "Biology",
+        attendance: 91,
+        marks: 86,
+        syllabus: 75,
+        classwork: "In Progress",
+        practice: "Completed",
+        testName: "Monthly Assessment 1",
+        remarks: "Revision activities are continuing.",
+        status: "Pending"
+      }
+    ];
+
+    function getUpdates() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : demoUpdates;
+      } catch (error) {
+        return demoUpdates;
+      }
+    }
+
+    function saveUpdates(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function renderHistory() {
+      const records = getUpdates();
+      const rows = document.getElementById("historyRows");
+
+      document.getElementById("totalSubmissions").textContent = records.length;
+      document.getElementById("pendingCount").textContent =
+        records.filter(r => r.status === "Pending").length;
+      document.getElementById("approvedCount").textContent =
+        records.filter(r => r.status === "Approved").length;
+
+      if (!records.length) {
+        rows.innerHTML = '<tr><td colspan="7" class="empty">No monthly updates submitted yet.</td></tr>';
+        return;
+      }
+
+      rows.innerHTML = records.map(record => {
+        const statusClass = record.status.toLowerCase();
+        return `
+          <tr>
+            <td>${record.className}</td>
+            <td>${record.month} ${record.year}</td>
+            <td>${record.subject}</td>
+            <td>${record.attendance}%</td>
+            <td>${record.marks}%</td>
+            <td>${record.syllabus}%</td>
+            <td><span class="status ${statusClass}">${record.status}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("updateForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const record = {
+        id: Date.now(),
+        className: document.getElementById("className").value,
+        month: document.getElementById("month").value,
+        year: document.getElementById("year").value,
+        subject: document.getElementById("subject").value,
+        attendance: Number(document.getElementById("attendance").value),
+        marks: Number(document.getElementById("marks").value),
+        syllabus: Number(document.getElementById("syllabus").value),
+        classwork: document.getElementById("classwork").value,
+        practice: document.getElementById("practice").value,
+        testName: document.getElementById("testName").value.trim(),
+        remarks: document.getElementById("remarks").value.trim(),
+        status: "Pending"
+      };
+
+      const records = getUpdates();
+      records.unshift(record);
+      saveUpdates(records);
+
+      this.reset();
+      document.getElementById("formMessage").textContent =
+        "Monthly update saved and marked as Pending Approval in this demo.";
+
+      renderHistory();
+    });
+
+    if (!localStorage.getItem(STORAGE_KEY)) {
+      saveUpdates(demoUpdates);
+    }
+
+    renderHistory();
+  </script>
+</body>
+</html>

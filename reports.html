@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIPS | Reports Management</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f1f5f8;color:#263746}
+button,select,input{font:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#fff;border-right:1px solid #e1e8ef;padding:25px 16px;flex-shrink:0}
+.brand{font-size:24px;font-weight:800;color:#168c91;padding:8px 12px}
+.brand small{display:block;font-size:11px;color:#718096;font-weight:500;margin-top:5px}
+.nav-title{font-size:11px;color:#9aa8b5;margin:30px 12px 10px;text-transform:uppercase;letter-spacing:1px}
+.nav a{display:block;text-decoration:none;color:#526575;padding:12px;border-radius:8px;margin:4px 0;font-size:14px}
+.nav a:hover,.nav a.active{background:#e5f3f3;color:#168c91;font-weight:700}
+.main{flex:1;min-width:0;padding:28px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.topbar h1{font-size:25px}
+.topbar p{color:#718096;font-size:13px;margin-top:6px}
+.admin{background:#fff;padding:10px 15px;border-radius:9px;font-size:13px;border:1px solid #e1e8ef}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
+.stat{background:#fff;padding:19px;border:1px solid #e1e8ef;border-radius:12px}
+.stat span{font-size:12px;color:#718096}
+.stat strong{display:block;font-size:26px;margin-top:10px}
+.panel{background:#fff;border:1px solid #e1e8ef;border-radius:12px;padding:20px;margin-bottom:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head h2{font-size:17px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters select,.filters input{padding:10px;border:1px solid #dce4eb;border-radius:7px;background:#fff;outline:none}
+.btn{border:0;border-radius:7px;padding:10px 14px;cursor:pointer;font-size:12px;font-weight:600}
+.primary{background:#168c91;color:#fff}
+.secondary{background:#e8f1f5;color:#405768}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.report-card{border:1px solid #e1e8ef;border-radius:10px;padding:18px;background:#fff}
+.report-card h3{font-size:14px;margin-bottom:8px}
+.report-card p{font-size:12px;color:#718096;line-height:1.5;min-height:36px}
+.report-card button{margin-top:15px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{text-align:left;background:#f7f9fb;color:#718096;font-size:11px;text-transform:uppercase;padding:13px}
+td{padding:13px;border-bottom:1px solid #edf1f4;font-size:13px}
+.empty{text-align:center;color:#718096;padding:25px}
+.report-heading{display:none;text-align:center;margin-bottom:20px}
+.report-heading h2{font-size:22px}
+.report-heading p{font-size:12px;color:#718096;margin-top:5px}
+.toast{position:fixed;bottom:20px;right:20px;background:#263746;color:#fff;padding:13px 18px;border-radius:8px;display:none;font-size:13px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.sidebar{display:none}.main{padding:15px}.topbar h1{font-size:21px}.cards{grid-template-columns:1fr}.panel{padding:13px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}}
+@media print{
+body{background:#fff}
+.sidebar,.topbar,.filters,.cards,.no-print,.toast{display:none!important}
+.main{padding:0}
+.panel{border:0;padding:0}
+.report-heading{display:block}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">DIPS<small>ADVANCED SCHOOL PORTAL</small></div>
+<div class="nav-title">Main Menu</div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="students.html">Students</a>
+<a href="teachers.html">Teachers</a>
+<a href="classes.html">Classes</a>
+<a href="admissions.html">Admissions</a>
+<a href="notices.html">Notices</a>
+<a class="active" href="reports.html">Reports</a>
+</nav>
+<div class="nav-title">Website</div>
+<nav class="nav">
+<a href="../public/home.html">View Website</a>
+<a href="../../index.html">Login Page</a>
+</nav>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div><h1>Reports & Analytics</h1><p>School performance and management reports.</p></div>
+<div class="admin">Administrator</div>
+</header>
+
+<section class="stats">
+<div class="stat"><span>Total Students</span><strong id="studentTotal">1,250</strong></div>
+<div class="stat"><span>Total Teachers</span><strong id="teacherTotal">68</strong></div>
+<div class="stat"><span>Average Attendance</span><strong id="attendanceTotal">94%</strong></div>
+<div class="stat"><span>Fee Collection</span><strong id="feeTotal">₹8.4L</strong></div>
+</section>
+
+<section class="panel">
+<div class="panel-head">
+<h2>Generate Reports</h2>
+<div class="no-print">
+<button class="btn secondary" onclick="window.print()">Print Report</button>
+<button class="btn primary" onclick="exportCSV()">Export CSV</button>
+</div>
+</div>
+
+<div class="filters no-print">
+<select id="reportType" onchange="generateReport()">
+<option value="students">Student Strength Report</option>
+<option value="classes">Class-wise Report</option>
+<option value="attendance">Attendance Report</option>
+<option value="fees">Fee Collection Report</option>
+<option value="admissions">Admission Report</option>
+<option value="teachers">Teacher Report</option>
+</select>
+<select id="classFilter" onchange="generateReport()">
+<option value="">All Classes</option>
+<option>Class 6</option><option>Class 7</option><option>Class 8</option>
+<option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option>
+</select>
+<input type="date" id="fromDate" onchange="generateReport()">
+<input type="date" id="toDate" onchange="generateReport()">
+</div>
+
+<div class="report-heading">
+<h2>DIPS - School Report</h2>
+<p id="printDate"></p>
+</div>
+
+<div class="panel-head">
+<h2 id="reportTitle">Student Strength Report</h2>
+<span id="recordCount" style="font-size:12px;color:#718096">0 records</span>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead id="reportHead"></thead>
+<tbody id="reportBody"></tbody>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<div class="panel-head"><h2>Available Reports</h2></div>
+<div class="cards">
+<div class="report-card">
+<h3>Student Strength</h3>
+<p>View student enrollment and class-wise student distribution.</p>
+<button class="btn secondary" onclick="selectReport('students')">View Report</button>
+</div>
+<div class="report-card">
+<h3>Attendance Summary</h3>
+<p>Review attendance percentages and student attendance records.</p>
+<button class="btn secondary" onclick="selectReport('attendance')">View Report</button>
+</div>
+<div class="report-card">
+<h3>Fee Collection</h3>
+<p>Review paid, pending and total fee collection figures.</p>
+<button class="btn secondary" onclick="selectReport('fees')">View Report</button>
+</div>
+<div class="report-card">
+<h3>Admission Summary</h3>
+<p>Review new applications and their current status.</p>
+<button class="btn secondary" onclick="selectReport('admissions')">View Report</button>
+</div>
+<div class="report-card">
+<h3>Teacher Report</h3>
+<p>View teacher information, subjects and assigned classes.</p>
+<button class="btn secondary" onclick="selectReport('teachers')">View Report</button>
+</div>
+<div class="report-card">
+<h3>Class-wise Summary</h3>
+<p>Compare student numbers across different classes.</p>
+<button class="btn secondary" onclick="selectReport('classes')">View Report</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const demoStudents=[
+{name:"Aarav Sharma",roll:"001",className:"Class 6",attendance:"96%",fee:"Paid"},
+{name:"Ananya Verma",roll:"002",className:"Class 6",attendance:"92%",fee:"Pending"},
+{name:"Rohan Patel",roll:"003",className:"Class 7",attendance:"94%",fee:"Paid"},
+{name:"Meera Singh",roll:"004",className:"Class 7",attendance:"89%",fee:"Paid"},
+{name:"Kabir Reddy",roll:"005",className:"Class 8",attendance:"97%",fee:"Pending"},
+{name:"Ishita Rao",roll:"006",className:"Class 8",attendance:"95%",fee:"Paid"},
+{name:"Arjun Kumar",roll:"007",className:"Class 9",attendance:"91%",fee:"Paid"},
+{name:"Diya Gupta",roll:"008",className:"Class 9",attendance:"98%",fee:"Paid"},
+{name:"Vivaan Das",roll:"009",className:"Class 10",attendance:"93%",fee:"Pending"},
+{name:"Sara Khan",roll:"010",className:"Class 10",attendance:"96%",fee:"Paid"},
+{name:"Aditya Roy",roll:"011",className:"Class 11",attendance:"90%",fee:"Paid"},
+{name:"Myra Nair",roll:"012",className:"Class 12",attendance:"95%",fee:"Paid"}
+];
+const demoTeachers=[
+{name:"Priya Sharma",subject:"Mathematics",classes:"6, 7, 8"},
+{name:"Rahul Verma",subject:"Science",classes:"8, 9, 10"},
+{name:"Neha Reddy",subject:"English",classes:"6, 9, 11"},
+{name:"Amit Kumar",subject:"Social Studies",classes:"7, 10, 12"},
+{name:"Sneha Patel",subject:"Biology",classes:"11, 12"}
+];
+const demoAdmissions=[
+{id:"ADM-001",student:"Rohan Sharma",className:"Class 6",date:"2026-12-10",status:"Pending"},
+{id:"ADM-002",student:"Ananya Verma",className:"Class 8",date:"2026-12-11",status:"Approved"},
+{id:"ADM-003",student:"Aarav Patel",className:"Class 9",date:"2026-12-12",status:"Pending"},
+{id:"ADM-004",student:"Meera Singh",className:"Class 10",date:"2026-12-13",status:"Rejected"}
+];
+const demoFees=[
+{name:"Aarav Sharma",className:"Class 6",amount:25000,paid:25000,pending:0},
+{name:"Ananya Verma",className:"Class 6",amount:25000,paid:15000,pending:10000},
+{name:"Rohan Patel",className:"Class 7",amount:27000,paid:27000,pending:0},
+{name:"Meera Singh",className:"Class 7",amount:27000,paid:20000,pending:7000},
+{name:"Kabir Reddy",className:"Class 8",amount:30000,paid:18000,pending:12000},
+{name:"Ishita Rao",className:"Class 8",amount:30000,paid:30000,pending:0}
+];
+const classes=["Class 6","Class 7","Class 8","Class 9","Class 10","Class 11","Class 12"];
+
+let currentRows=[];
+let currentHeaders=[];
+
+function selectReport(type){
+document.getElementById("reportType").value=type;
+generateReport();
+document.querySelector(".panel").scrollIntoView({behavior:"smooth"});
+}
+
+function generateReport(){
+const type=document.getElementById("reportType").value;
+const classFilter=document.getElementById("classFilter").value;
+const from=document.getElementById("fromDate").value;
+const to=document.getElementById("toDate").value;
+let rows=[],headers=[],title="";
+
+if(type==="students"){
+title="Student Strength Report";
+headers=["Student Name","Roll Number","Class","Attendance","Fee Status"];
+rows=demoStudents.filter(s=>!classFilter||s.className===classFilter)
+.map(s=>[s.name,s.roll,s.className,s.attendance,s.fee]);
+}
+else if(type==="classes"){
+title="Class-wise Student Report";
+headers=["Class","Student Count","Average Attendance","Pending Fees"];
+rows=classes.filter(c=>!classFilter||c===classFilter).map(c=>{
+const list=demoStudents.filter(s=>s.className===c);
+const avg=list.length?Math.round(list.reduce((sum,s)=>sum+Number(s.attendance.replace("%","")),0)/list.length):0;
+return[c,list.length,avg+"%",list.filter(s=>s.fee==="Pending").length];
+});
+}
+else if(type==="attendance"){
+title="Student Attendance Report";
+headers=["Student Name","Class","Attendance Percentage","Attendance Status"];
+rows=demoStudents.filter(s=>!classFilter||s.className===classFilter)
+.map(s=>[s.name,s.className,s.attendance,parseInt(s.attendance)>=90?"Regular":"Needs Review"]);
+}
+else if(type==="fees"){
+title="Fee Collection Report";
+headers=["Student Name","Class","Total Fee","Paid Amount","Pending Amount"];
+rows=demoFees.filter(s=>!classFilter||s.className===classFilter)
+.map(s=>[s.name,s.className,"₹"+s.amount,"₹"+s.paid,"₹"+s.pending]);
+}
+else if(type==="admissions"){
+title="Admission Report";
+headers=["Application ID","Student Name","Class","Application Date","Status"];
+rows=demoAdmissions.filter(s=>(!classFilter||s.className===classFilter)&&(!from||s.date>=from)&&(!to||s.date<=to))
+.map(s=>[s.id,s.student,s.className,s.date,s.status]);
+}
+else if(type==="teachers"){
+title="Teacher Report";
+headers=["Teacher Name","Subject","Assigned Classes"];
+rows=demoTeachers.map(t=>[t.name,t.subject,t.classes]);
+}
+
+currentHeaders=headers;
+currentRows=rows;
+document.getElementById("reportTitle").textContent=title;
+document.getElementById("recordCount").textContent=rows.length+" records";
+document.getElementById("reportHead").innerHTML="<tr>"+headers.map(h=>"<th>"+h+"</th>").join("")+"</tr>";
+document.getElementById("reportBody").innerHTML=rows.length?rows.map(row=>"<tr>"+row.map(v=>"<td>"+escapeHTML(v)+"</td>").join("")+"</tr>").join(""):`<tr><td class="empty" colspan="${headers.length}">No report data available.</td></tr>`;
+document.getElementById("printDate").textContent="Generated on "+new Date().toLocaleDateString("en-IN");
+}
+
+function escapeHTML(v){
+return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function exportCSV(){
+if(!currentRows.length){notify("No report data to export.");return}
+const csv=[currentHeaders,...currentRows].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="DIPS-"+document.getElementById("reportType").value+"-report.csv";
+a.click();
+URL.revokeObjectURL(url);
+notify("CSV report downloaded.");
+}
+
+function notify(message){
+const t=document.getElementById("toast");
+t.textContent=message;t.style.display="block";
+setTimeout(()=>t.style.display="none",2500);
+}
+generateReport();
+</script>
+</body>
+</html>

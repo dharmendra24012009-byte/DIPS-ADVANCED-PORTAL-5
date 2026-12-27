@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Fees | DIPS Student Portal</title>
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#F1F5F8;color:#263746;font-family:Arial,sans-serif}
+    .layout{display:flex;min-height:100vh}
+    .sidebar{width:245px;background:#fff;border-right:1px solid #E1E8EF;padding:24px 15px;flex-shrink:0}
+    .brand{padding:0 12px 22px;border-bottom:1px solid #E1E8EF}
+    .brand h2{margin:0;color:#168C91;font-size:25px}
+    .brand p{font-size:12px;color:#718096;margin:5px 0 0}
+    .nav-title{font-size:11px;color:#9AA8B6;font-weight:700;margin:25px 12px 10px}
+    .nav-link{display:block;padding:12px 13px;border-radius:9px;text-decoration:none;color:#526477;font-size:14px;margin:4px 0}
+    .nav-link:hover,.nav-link.active{background:#DCEFF0;color:#168C91;font-weight:700}
+    .main{flex:1;min-width:0}
+    .topbar{height:72px;background:#fff;border-bottom:1px solid #E1E8EF;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+    .topbar h3{margin:0;font-size:17px}
+    .profile{display:flex;align-items:center;gap:10px}
+    .avatar{width:39px;height:39px;background:#DCEFF0;color:#168C91;border-radius:50%;display:grid;place-items:center;font-weight:700}
+    .profile strong{font-size:13px;display:block}
+    .profile small{font-size:11px;color:#718096}
+    .content{padding:28px;max-width:1450px;margin:auto}
+    .heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:23px}
+    .heading h1{font-size:26px;margin:0 0 7px}
+    .muted{color:#718096;font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+    .stat,.card{background:#fff;border:1px solid #E1E8EF;border-radius:13px;padding:20px}
+    .stat span{font-size:13px;color:#718096}
+    .stat strong{display:block;font-size:25px;margin:10px 0 5px}
+    .stat small{font-size:12px;color:#168C91}
+    .card{margin-bottom:19px}
+    .card-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+    .card-heading h2{font-size:17px;margin:0}
+    .fee-banner{background:linear-gradient(110deg,#168C91,#2879C7);color:#fff;border-radius:14px;padding:24px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    .fee-banner h2{font-size:24px;margin:8px 0}
+    .fee-banner p{font-size:13px;margin:0;opacity:.9}
+    .fee-banner .amount{font-size:28px;font-weight:800}
+    .progress{height:9px;background:#E9EFF4;border-radius:20px;overflow:hidden;margin-top:12px}
+    .progress div{height:100%;background:#168C91;border-radius:20px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:600px}
+    th,td{text-align:left;padding:14px;border-bottom:1px solid #E1E8EF;font-size:13px}
+    th{background:#F1F5F8;color:#526477}
+    td{color:#526477}
+    .badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+    .paid{background:#DFF4E9;color:#24845D}
+    .pending{background:#FFF2DF;color:#B87520}
+    .overdue{background:#FCE7E7;color:#C34C4C}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .info-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #E1E8EF;font-size:13px}
+    .info-row:last-child{border-bottom:0}
+    .info-row span{color:#718096}
+    .info-row strong{text-align:right}
+    .note{background:#F2FAFA;border:1px solid #DCEFF0;border-radius:10px;padding:15px;color:#526477;font-size:13px;line-height:1.6}
+    .footer{text-align:center;padding:22px;color:#8A98A8;font-size:12px}
+    @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:750px){
+      .layout{display:block}
+      .sidebar{width:100%;padding:13px;border:0;border-bottom:1px solid #E1E8EF}
+      .brand{padding:0 8px 12px}
+      .sidebar nav{display:flex;overflow-x:auto;gap:5px;padding-top:10px}
+      .nav-title{display:none}
+      .nav-link{white-space:nowrap;padding:10px}
+      .topbar{height:65px;padding:0 15px}
+      .content{padding:17px}
+      .info-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:430px){
+      .stats{gap:9px}
+      .stat{padding:13px}
+      .stat strong{font-size:21px}
+      .heading h1{font-size:23px}
+      .fee-banner{padding:18px}
+      .fee-banner .amount{font-size:24px}
+    }
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>DIPS</h2>
+      <p>Student & Parent Portal</p>
+    </div>
+    <nav>
+      <div class="nav-title">STUDENT MENU</div>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="attendance.html" class="nav-link">Attendance</a>
+      <a href="fees.html" class="nav-link active">Fees</a>
+      <a href="exams.html" class="nav-link">Exams & Marks</a>
+      <a href="syllabus.html" class="nav-link">Syllabus</a>
+      <a href="classwork.html" class="nav-link">Classwork</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h3>Fee Management</h3>
+      <div class="profile">
+        <div class="avatar">AM</div>
+        <div><strong>Aarav Mehta</strong><small>Class 6 - A</small></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="heading">
+        <div>
+          <h1>My Fees</h1>
+          <div class="muted">View fee details, instalments and payment history.</div>
+        </div>
+        <div class="muted">Academic Session 2026–27</div>
+      </div>
+
+      <section class="fee-banner">
+        <div>
+          <p>Outstanding Fee Balance</p>
+          <h2>₹12,000</h2>
+          <p>Next instalment due: 10 January 2027</p>
+        </div>
+        <div>
+          <div class="amount">75% Paid</div>
+          <p>₹36,000 of ₹48,000</p>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <span>Total Annual Fees</span>
+          <strong>₹48,000</strong>
+          <small>Current session</small>
+        </div>
+        <div class="stat">
+          <span>Total Paid</span>
+          <strong>₹36,000</strong>
+          <small>75% completed</small>
+        </div>
+        <div class="stat">
+          <span>Pending Balance</span>
+          <strong>₹12,000</strong>
+          <small>Remaining amount</small>
+        </div>
+        <div class="stat">
+          <span>Paid Instalments</span>
+          <strong>3 / 4</strong>
+          <small>One instalment remaining</small>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Fee Payment Progress</h2>
+          <span class="badge paid">On Track</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px">
+          <strong>₹36,000 Paid</strong>
+          <span class="muted">₹48,000 Total</span>
+        </div>
+        <div class="progress"><div style="width:75%"></div></div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Instalment Details</h2>
+          <span class="muted">2026–27</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Instalment</th>
+                <th>Due Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Payment Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>First Instalment</td>
+                <td>10 April 2026</td>
+                <td>₹12,000</td>
+                <td><span class="badge paid">Paid</span></td>
+                <td>08 April 2026</td>
+              </tr>
+              <tr>
+                <td>Second Instalment</td>
+                <td>10 July 2026</td>
+                <td>₹12,000</td>
+                <td><span class="badge paid">Paid</span></td>
+                <td>09 July 2026</td>
+              </tr>
+              <tr>
+                <td>Third Instalment</td>
+                <td>10 October 2026</td>
+                <td>₹12,000</td>
+                <td><span class="badge paid">Paid</span></td>
+                <td>08 October 2026</td>
+              </tr>
+              <tr>
+                <td>Fourth Instalment</td>
+                <td>10 January 2027</td>
+                <td>₹12,000</td>
+                <td><span class="badge pending">Pending</span></td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="info-grid">
+
+        <div class="card">
+          <div class="card-heading"><h2>Student Fee Information</h2></div>
+          <div class="info-row"><span>Student Name</span><strong>Aarav Mehta</strong></div>
+          <div class="info-row"><span>Student ID</span><strong>DIPS-0601</strong></div>
+          <div class="info-row"><span>Class & Section</span><strong>Class 6 - A</strong></div>
+          <div class="info-row"><span>Academic Session</span><strong>2026–27</strong></div>
+          <div class="info-row"><span>Fee Category</span><strong>Regular</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="card-heading"><h2>Fee Breakdown</h2></div>
+          <div class="info-row"><span>Tuition Fee</span><strong>₹24,000</strong></div>
+          <div class="info-row"><span>Annual Charges</span><strong>₹8,000</strong></div>
+          <div class="info-row"><span>Transport Fee</span><strong>₹10,000</strong></div>
+          <div class="info-row"><span>Activity Charges</span><strong>₹6,000</strong></div>
+          <div class="info-row"><span>Total</span><strong>₹48,000</strong></div>
+        </div>
+
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Payment History</h2>
+          <span class="muted">Recent transactions</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Receipt No.</th>
+                <th>Date</th>
+                <th>Payment Mode</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DIPS-REC-001</td>
+                <td>08 Apr 2026</td>
+                <td>Bank Transfer</td>
+                <td>₹12,000</td>
+                <td><span class="badge paid">Successful</span></td>
+              </tr>
+              <tr>
+                <td>DIPS-REC-002</td>
+                <td>09 Jul 2026</td>
+                <td>Online Transfer</td>
+                <td>₹12,000</td>
+                <td><span class="badge paid">Successful</span></td>
+              </tr>
+              <tr>
+                <td>DIPS-REC-003</td>
+                <td>08 Oct 2026</td>
+                <td>Bank Transfer</td>
+                <td>₹12,000</td>
+                <td><span class="badge paid">Successful</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="note">
+        <strong>Important:</strong> This is a demonstration fee portal. The displayed fee figures and payment records are fictional. Actual payment processing and receipt generation will require authorized school integration.
+      </div>
+
+    </div>
+
+    <footer class="footer">© 2026 DIPS School Management Portal · Student Panel</footer>
+  </main>
+</div>
+</body>
+</html>

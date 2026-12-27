@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Syllabus | DIPS Student Portal</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#F1F5F8;color:#263746;font-family:Arial,sans-serif}
+    .layout{display:flex;min-height:100vh}
+    .sidebar{width:245px;background:#fff;border-right:1px solid #E1E8EF;padding:24px 15px;flex-shrink:0}
+    .brand{padding:0 12px 22px;border-bottom:1px solid #E1E8EF}
+    .brand h2{margin:0;color:#168C91;font-size:25px}
+    .brand p{font-size:12px;color:#718096;margin:5px 0 0}
+    .nav-title{font-size:11px;color:#9AA8B6;font-weight:700;margin:25px 12px 10px}
+    .nav-link{display:block;padding:12px 13px;border-radius:9px;text-decoration:none;color:#526477;font-size:14px;margin:4px 0}
+    .nav-link:hover,.nav-link.active{background:#DCEFF0;color:#168C91;font-weight:700}
+    .main{flex:1;min-width:0}
+    .topbar{height:72px;background:#fff;border-bottom:1px solid #E1E8EF;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+    .topbar h3{margin:0;font-size:17px}
+    .profile{display:flex;align-items:center;gap:10px}
+    .avatar{width:39px;height:39px;background:#DCEFF0;color:#168C91;border-radius:50%;display:grid;place-items:center;font-weight:700}
+    .profile strong{font-size:13px;display:block}
+    .profile small{font-size:11px;color:#718096}
+    .content{padding:28px;max-width:1450px;margin:auto}
+    .heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:23px}
+    .heading h1{font-size:26px;margin:0 0 7px}
+    .muted{color:#718096;font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+    .stat,.card{background:#fff;border:1px solid #E1E8EF;border-radius:13px;padding:20px}
+    .stat span{font-size:13px;color:#718096}
+    .stat strong{display:block;font-size:25px;margin:10px 0 5px}
+    .stat small{font-size:12px;color:#168C91}
+    .card{margin-bottom:19px}
+    .card-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+    .card-heading h2{font-size:17px;margin:0}
+    .subject-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+    .subject-card{background:#fff;border:1px solid #E1E8EF;border-radius:12px;padding:18px}
+    .subject-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .subject-head h3{font-size:15px;margin:0}
+    .subject-card p{font-size:12px;color:#718096;margin:10px 0}
+    .progress{height:8px;background:#E9EFF4;border-radius:20px;overflow:hidden;margin:12px 0}
+    .progress div{height:100%;background:#168C91;border-radius:20px}
+    .subject-foot{display:flex;justify-content:space-between;font-size:12px;color:#718096}
+    .badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+    .complete{background:#DFF4E9;color:#24845D}
+    .ongoing{background:#DCEFF0;color:#168C91}
+    .pending{background:#FFF2DF;color:#B87520}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:570px}
+    th,td{text-align:left;padding:14px;border-bottom:1px solid #E1E8EF;font-size:13px}
+    th{background:#F1F5F8;color:#526477}
+    td{color:#526477}
+    .note{background:#F2FAFA;border:1px solid #DCEFF0;border-radius:10px;padding:15px;color:#526477;font-size:13px;line-height:1.6}
+    .footer{text-align:center;padding:22px;color:#8A98A8;font-size:12px}
+    @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:750px){
+      .layout{display:block}
+      .sidebar{width:100%;padding:13px;border:0;border-bottom:1px solid #E1E8EF}
+      .brand{padding:0 8px 12px}
+      .sidebar nav{display:flex;overflow-x:auto;gap:5px;padding-top:10px}
+      .nav-title{display:none}
+      .nav-link{white-space:nowrap;padding:10px}
+      .topbar{height:65px;padding:0 15px}
+      .content{padding:17px}
+    }
+    @media(max-width:550px){.subject-grid{grid-template-columns:1fr}.stat{padding:13px}.stat strong{font-size:21px}}
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>DIPS</h2>
+      <p>Student & Parent Portal</p>
+    </div>
+    <nav>
+      <div class="nav-title">STUDENT MENU</div>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="attendance.html" class="nav-link">Attendance</a>
+      <a href="fees.html" class="nav-link">Fees</a>
+      <a href="exams.html" class="nav-link">Exams & Marks</a>
+      <a href="syllabus.html" class="nav-link active">Syllabus</a>
+      <a href="classwork.html" class="nav-link">Classwork</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h3>Academic Syllabus</h3>
+      <div class="profile">
+        <div class="avatar">AM</div>
+        <div><strong>Aarav Mehta</strong><small>Class 6 - A</small></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="heading">
+        <div>
+          <h1>My Syllabus</h1>
+          <div class="muted">Track subject-wise syllabus and chapter completion.</div>
+        </div>
+        <div class="muted">Academic Session 2026–27</div>
+      </div>
+
+      <section class="stats">
+        <div class="stat">
+          <span>Total Subjects</span>
+          <strong>5</strong>
+          <small>Current academic session</small>
+        </div>
+        <div class="stat">
+          <span>Total Chapters</span>
+          <strong>50</strong>
+          <small>Across all subjects</small>
+        </div>
+        <div class="stat">
+          <span>Completed Chapters</span>
+          <strong>35</strong>
+          <small>70% completed</small>
+        </div>
+        <div class="stat">
+          <span>Remaining Chapters</span>
+          <strong>15</strong>
+          <small>To be completed</small>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Overall Syllabus Progress</h2>
+          <span class="badge ongoing">70% Completed</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px">
+          <strong>35 Chapters Completed</strong>
+          <span class="muted">50 Total Chapters</span>
+        </div>
+        <div class="progress"><div style="width:70%"></div></div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Subject-wise Syllabus</h2>
+          <span class="muted">Class 6 - A</span>
+        </div>
+
+        <div class="subject-grid">
+
+          <div class="subject-card">
+            <div class="subject-head">
+              <h3>English</h3>
+              <span class="badge complete">80%</span>
+            </div>
+            <p>8 of 10 chapters completed</p>
+            <div class="progress"><div style="width:80%"></div></div>
+            <div class="subject-foot"><span>Completed: 8</span><span>Remaining: 2</span></div>
+          </div>
+
+          <div class="subject-card">
+            <div class="subject-head">
+              <h3>Mathematics</h3>
+              <span class="badge ongoing">70%</span>
+            </div>
+            <p>7 of 10 chapters completed</p>
+            <div class="progress"><div style="width:70%"></div></div>
+            <div class="subject-foot"><span>Completed: 7</span><span>Remaining: 3</span></div>
+          </div>
+
+          <div class="subject-card">
+            <div class="subject-head">
+              <h3>Science</h3>
+              <span class="badge ongoing">70%</span>
+            </div>
+            <p>7 of 10 chapters completed</p>
+            <div class="progress"><div style="width:70%"></div></div>
+            <div class="subject-foot"><span>Completed: 7</span><span>Remaining: 3</span></div>
+          </div>
+
+          <div class="subject-card">
+            <div class="subject-head">
+              <h3>Social Studies</h3>
+              <span class="badge ongoing">60%</span>
+            </div>
+            <p>6 of 10 chapters completed</p>
+            <div class="progress"><div style="width:60%"></div></div>
+            <div class="subject-foot"><span>Completed: 6</span><span>Remaining: 4</span></div>
+          </div>
+
+          <div class="subject-card">
+            <div class="subject-head">
+              <h3>Hindi</h3>
+              <span class="badge complete">70%</span>
+            </div>
+            <p>7 of 10 chapters completed</p>
+            <div class="progress"><div style="width:70%"></div></div>
+            <div class="subject-foot"><span>Completed: 7</span><span>Remaining: 3</span></div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Chapter-wise Details</h2>
+          <span class="muted">Sample chapter records</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Chapter</th>
+                <th>Teacher</th>
+                <th>Completion Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Mathematics</td><td>Knowing Our Numbers</td><td>R. Sharma</td><td>15 Jun 2026</td><td><span class="badge complete">Completed</span></td></tr>
+              <tr><td>Mathematics</td><td>Whole Numbers</td><td>R. Sharma</td><td>28 Jun 2026</td><td><span class="badge complete">Completed</span></td></tr>
+              <tr><td>Science</td><td>Food: Where Does It Come From?</td><td>P. Verma</td><td>20 Jul 2026</td><td><span class="badge complete">Completed</span></td></tr>
+              <tr><td>Science</td><td>Components of Food</td><td>P. Verma</td><td>—</td><td><span class="badge ongoing">In Progress</span></td></tr>
+              <tr><td>English</td><td>Who Did Patrick's Homework?</td><td>S. Mehta</td><td>10 Jun 2026</td><td><span class="badge complete">Completed</span></td></tr>
+              <tr><td>Social Studies</td><td>Understanding Diversity</td><td>A. Singh</td><td>—</td><td><span class="badge pending">Pending</span></td></tr>
+              <tr><td>Hindi</td><td>वह चिड़िया जो</td><td>N. Gupta</td><td>12 Jul 2026</td><td><span class="badge complete">Completed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="note">
+        <strong>Note:</strong> All syllabus topics, teachers and completion records are fictional demo data. In the live portal, the assigned class teacher will update syllabus progress and approved updates will appear here.
+      </div>
+
+    </div>
+
+    <footer class="footer">© 2026 DIPS School Management Portal · Student Panel</footer>
+  </main>
+</div>
+</body>
+</html>

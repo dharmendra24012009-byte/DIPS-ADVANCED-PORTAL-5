@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Classes | DIPS Teacher Portal</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    .classes-page { padding: 28px; color: #263746; }
+    .page-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:24px; }
+    .page-heading h1 { margin:0 0 6px; font-size:27px; }
+    .muted { color:#718096; font-size:14px; }
+    .stats-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:24px; }
+    .stat-card,.class-card,.detail-panel { background:#fff; border:1px solid #E1E8EF; border-radius:14px; padding:20px; }
+    .stat-card span { color:#718096; font-size:13px; }
+    .stat-card strong { display:block; font-size:26px; margin-top:8px; }
+    .toolbar { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+    .toolbar input,.toolbar select { padding:11px 13px; border:1px solid #DCE4EC; border-radius:9px; background:#fff; color:#263746; min-width:190px; }
+    .class-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .class-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+    .class-top h2 { margin:0 0 5px; font-size:20px; }
+    .class-tag { background:#DCEFF0; color:#168C91; padding:6px 10px; border-radius:20px; font-size:12px; font-weight:700; }
+    .class-info { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:20px 0; }
+    .info-item small { display:block; color:#718096; margin-bottom:5px; }
+    .info-item strong { font-size:14px; }
+    .class-footer { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #E1E8EF; padding-top:15px; gap:10px; }
+    .primary-btn { background:#168C91; color:#fff; border:0; border-radius:8px; padding:10px 15px; cursor:pointer; font-weight:600; }
+    .secondary-btn { background:#EAF3F8; color:#2879C7; border:0; border-radius:8px; padding:10px 14px; cursor:pointer; font-weight:600; }
+    .detail-panel { margin-top:24px; display:none; }
+    .detail-panel h2 { margin-top:0; }
+    .detail-header { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .student-table { width:100%; border-collapse:collapse; margin-top:15px; min-width:520px; }
+    .student-table th,.student-table td { text-align:left; padding:12px; border-bottom:1px solid #E1E8EF; font-size:13px; }
+    .student-table th { background:#F1F5F8; color:#526477; }
+    .table-wrap { overflow-x:auto; }
+    .schedule { margin-top:22px; }
+    .schedule h3 { margin-bottom:12px; }
+    .schedule-row { display:flex; justify-content:space-between; gap:15px; padding:12px 0; border-bottom:1px solid #E1E8EF; font-size:14px; }
+    .empty-state { background:#fff; border:1px dashed #CBD5E0; padding:35px; text-align:center; border-radius:12px; color:#718096; grid-column:1/-1; }
+    @media(max-width:800px) {
+      .classes-page { padding:18px; }
+      .stats-grid { grid-template-columns:1fr 1fr; }
+      .class-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:480px) {
+      .stats-grid { grid-template-columns:1fr; }
+      .class-info { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="classes-page">
+    <div class="page-heading">
+      <div>
+        <h1>My Classes</h1>
+        <div class="muted">View your assigned classes, students and schedules.</div>
+      </div>
+      <a href="dashboard.html" class="secondary-btn" style="text-decoration:none;">Back to Dashboard</a>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Assigned Classes</span>
+        <strong id="totalClasses">3</strong>
+      </div>
+      <div class="stat-card">
+        <span>Total Students</span>
+        <strong id="totalStudents">105</strong>
+      </div>
+      <div class="stat-card">
+        <span>Subjects Assigned</span>
+        <strong id="totalSubjects">2</strong>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <input type="search" id="searchClass" placeholder="Search class or subject...">
+      <select id="classFilter">
+        <option value="">All Classes</option>
+        <option value="6">Class 6</option>
+        <option value="7">Class 7</option>
+        <option value="8">Class 8</option>
+      </select>
+    </div>
+
+    <section class="class-grid" id="classGrid"></section>
+
+    <section class="detail-panel" id="classDetails">
+      <div class="detail-header">
+        <div>
+          <h2 id="detailTitle">Class Details</h2>
+          <p class="muted" id="detailSubtitle"></p>
+        </div>
+        <button class="secondary-btn" onclick="closeDetails()">Close Details</button>
+      </div>
+
+      <div class="class-info" id="detailInfo"></div>
+
+      <h3>Student Roster</h3>
+      <div class="table-wrap">
+        <table class="student-table">
+          <thead>
+            <tr>
+              <th>Roll No.</th>
+              <th>Student Name</th>
+              <th>Section</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="studentRows"></tbody>
+        </table>
+      </div>
+
+      <div class="schedule">
+        <h3>Weekly Timetable</h3>
+        <div id="scheduleRows"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const assignedClasses = [
+      {
+        id: 6,
+        name: "Class 6",
+        section: "A",
+        subject: "Science",
+        room: "Room 106",
+        students: 35,
+        classTeacher: "Priya Sharma",
+        session: "2026–27",
+        schedule: [
+          ["Monday", "09:00 AM – 09:45 AM"],
+          ["Tuesday", "10:00 AM – 10:45 AM"],
+          ["Wednesday", "09:00 AM – 09:45 AM"],
+          ["Thursday", "11:00 AM – 11:45 AM"],
+          ["Friday", "10:00 AM – 10:45 AM"]
+        ],
+        roster: [
+          ["601", "Aarav Mehta", "A", "Active"],
+          ["602", "Ananya Singh", "A", "Active"],
+          ["603", "Vivaan Kumar", "A", "Active"],
+          ["604", "Diya Sharma", "A", "Active"],
+          ["605", "Arjun Reddy", "A", "Active"]
+        ]
+      },
+      {
+        id: 7,
+        name: "Class 7",
+        section: "A",
+        subject: "Biology",
+        room: "Room 207",
+        students: 36,
+        classTeacher: "Priya Sharma",
+        session: "2026–27",
+        schedule: [
+          ["Monday", "10:00 AM – 10:45 AM"],
+          ["Tuesday", "09:00 AM – 09:45 AM"],
+          ["Wednesday", "11:00 AM – 11:45 AM"],
+          ["Thursday", "09:00 AM – 09:45 AM"],
+          ["Friday", "11:00 AM – 11:45 AM"]
+        ],
+        roster: [
+          ["701", "Ishaan Verma", "A", "Active"],
+          ["702", "Saanvi Patel", "A", "Active"],
+          ["703", "Reyansh Das", "A", "Active"],
+          ["704", "Myra Rao", "A", "Active"],
+          ["705", "Advik Nair", "A", "Active"]
+        ]
+      },
+      {
+        id: 8,
+        name: "Class 8",
+        section: "A",
+        subject: "Science",
+        room: "Room 208",
+        students: 34,
+        classTeacher: "Priya Sharma",
+        session: "2026–27",
+        schedule: [
+          ["Monday", "11:00 AM – 11:45 AM"],
+          ["Tuesday", "11:00 AM – 11:45 AM"],
+          ["Wednesday", "10:00 AM – 10:45 AM"],
+          ["Thursday", "10:00 AM – 10:45 AM"],
+          ["Friday", "09:00 AM – 09:45 AM"]
+        ],
+        roster: [
+          ["801", "Kabir Joshi", "A", "Active"],
+          ["802", "Aadhya Gupta", "A", "Active"],
+          ["803", "Dhruv Mishra", "A", "Active"],
+          ["804", "Kiara Thomas", "A", "Active"],
+          ["805", "Atharv Shah", "A", "Active"]
+        ]
+      }
+    ];
+
+    const classGrid = document.getElementById("classGrid");
+    const searchInput = document.getElementById("searchClass");
+    const classFilter = document.getElementById("classFilter");
+
+    function renderClasses() {
+      const search = searchInput.value.toLowerCase();
+      const filter = classFilter.value;
+
+      const filtered = assignedClasses.filter(item => {
+        const matchesSearch =
+          item.name.toLowerCase().includes(search) ||
+          item.subject.toLowerCase().includes(search) ||
+          item.room.toLowerCase().includes(search);
+
+        const matchesFilter = !filter || String(item.id) === filter;
+        return matchesSearch && matchesFilter;
+      });
+
+      classGrid.innerHTML = "";
+
+      if (!filtered.length) {
+        classGrid.innerHTML = '<div class="empty-state">No matching classes found.</div>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        classGrid.innerHTML += `
+          <article class="class-card">
+            <div class="class-top">
+              <div>
+                <h2>${item.name} – Section ${item.section}</h2>
+                <div class="muted">${item.subject}</div>
+              </div>
+              <span class="class-tag">Assigned</span>
+            </div>
+
+            <div class="class-info">
+              <div class="info-item"><small>Students</small><strong>${item.students}</strong></div>
+              <div class="info-item"><small>Classroom</small><strong>${item.room}</strong></div>
+              <div class="info-item"><small>Class Teacher</small><strong>${item.classTeacher}</strong></div>
+              <div class="info-item"><small>Academic Session</small><strong>${item.session}</strong></div>
+            </div>
+
+            <div class="class-footer">
+              <span class="muted">${item.schedule.length} weekly periods</span>
+              <button class="primary-btn" onclick="showDetails(${item.id})">View Class</button>
+            </div>
+          </article>
+        `;
+      });
+    }
+
+    function showDetails(classId) {
+      const item = assignedClasses.find(c => c.id === classId);
+      if (!item) return;
+
+      document.getElementById("detailTitle").textContent =
+        `${item.name} – Section ${item.section}`;
+      document.getElementById("detailSubtitle").textContent =
+        `${item.subject} | ${item.session}`;
+
+      document.getElementById("detailInfo").innerHTML = `
+        <div class="info-item"><small>Subject</small><strong>${item.subject}</strong></div>
+        <div class="info-item"><small>Room</small><strong>${item.room}</strong></div>
+        <div class="info-item"><small>Total Students</small><strong>${item.students}</strong></div>
+        <div class="info-item"><small>Class Teacher</small><strong>${item.classTeacher}</strong></div>
+      `;
+
+      document.getElementById("studentRows").innerHTML =
+        item.roster.map(student => `
+          <tr>
+            <td>${student[0]}</td>
+            <td>${student[1]}</td>
+            <td>${student[2]}</td>
+            <td>${student[3]}</td>
+          </tr>
+        `).join("");
+
+      document.getElementById("scheduleRows").innerHTML =
+        item.schedule.map(day => `
+          <div class="schedule-row">
+            <strong>${day[0]}</strong>
+            <span>${day[1]}</span>
+          </div>
+        `).join("");
+
+      const panel = document.getElementById("classDetails");
+      panel.style.display = "block";
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeDetails() {
+      document.getElementById("classDetails").style.display = "none";
+    }
+
+    searchInput.addEventListener("input", renderClasses);
+    classFilter.addEventListener("change", renderClasses);
+
+    document.getElementById("totalClasses").textContent = assignedClasses.length;
+    document.getElementById("totalStudents").textContent =
+      assignedClasses.reduce((sum, item) => sum + item.students, 0);
+    document.getElementById("totalSubjects").textContent =
+      new Set(assignedClasses.map(item => item.subject)).size;
+
+    renderClasses();
+  </script>
+</body>
+</html>

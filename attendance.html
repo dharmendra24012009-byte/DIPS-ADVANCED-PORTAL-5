@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIPS | Teacher Attendance</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f1f5f8;color:#263746}
+button,input,select,textarea{font:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#fff;border-right:1px solid #e1e8ef;padding:25px 16px;flex-shrink:0}
+.brand{font-size:24px;font-weight:800;color:#168c91;padding:8px 12px}
+.brand small{display:block;font-size:11px;color:#718096;font-weight:500;margin-top:5px}
+.nav-title{font-size:11px;color:#9aa8b5;margin:30px 12px 10px;text-transform:uppercase;letter-spacing:1px}
+.nav a{display:block;text-decoration:none;color:#526575;padding:12px;border-radius:8px;margin:4px 0;font-size:14px}
+.nav a:hover,.nav a.active{background:#e5f3f3;color:#168c91;font-weight:700}
+.main{flex:1;min-width:0;padding:28px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.topbar h1{font-size:25px}
+.topbar p{color:#718096;font-size:13px;margin-top:6px}
+.profile{background:#fff;padding:10px 15px;border:1px solid #e1e8ef;border-radius:9px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
+.stat{background:#fff;padding:19px;border:1px solid #e1e8ef;border-radius:12px}
+.stat span{font-size:12px;color:#718096}
+.stat strong{display:block;font-size:26px;margin-top:10px}
+.panel{background:#fff;border:1px solid #e1e8ef;border-radius:12px;padding:20px;margin-bottom:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head h2{font-size:17px}
+.btn{border:0;border-radius:7px;padding:10px 14px;cursor:pointer;font-size:12px;font-weight:600}
+.primary{background:#168c91;color:white}
+.secondary{background:#e8f1f5;color:#405768}
+.present{background:#e4f5ed;color:#21815e}
+.absent{background:#fff0f0;color:#c44d4d}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters select,.filters input{padding:10px;border:1px solid #dce4eb;border-radius:7px;background:#fff;outline:none}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{text-align:left;background:#f7f9fb;color:#718096;font-size:11px;text-transform:uppercase;padding:13px}
+td{padding:13px;border-bottom:1px solid #edf1f4;font-size:13px}
+.student-name{font-weight:700}
+.sub{font-size:11px;color:#8997a4;margin-top:4px}
+.actions{display:flex;gap:6px}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;background:#e5f5ef;color:#21815e}
+.status.pending{background:#fff5df;color:#a97818}
+.status.rejected{background:#fff0f0;color:#c44d4d}
+.empty{text-align:center;padding:25px;color:#718096}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #dce4eb;border-radius:7px;outline:none}
+.field textarea{min-height:90px;resize:vertical}
+.modal-bg{display:none;position:fixed;inset:0;background:#172b3b88;z-index:5;align-items:center;justify-content:center;padding:15px}
+.modal-bg.show{display:flex}
+.modal{background:white;width:100%;max-width:530px;max-height:90vh;overflow:auto;border-radius:13px;padding:24px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{border:0;background:#edf2f5;border-radius:50%;width:32px;height:32px;cursor:pointer}
+.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.toast{position:fixed;bottom:20px;right:20px;background:#263746;color:#fff;padding:13px 18px;border-radius:8px;display:none;z-index:10;font-size:13px}
+@media(max-width:950px){.sidebar{width:190px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.sidebar{display:none}.main{padding:15px}.topbar h1{font-size:21px}.panel{padding:13px}.stat{padding:13px}.stat strong{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">DIPS<small>TEACHER PORTAL</small></div>
+<div class="nav-title">Teacher Menu</div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="my-classes.html">My Classes</a>
+<a class="active" href="attendance.html">Attendance</a>
+<a href="monthly-updates.html">Monthly Updates</a>
+</nav>
+<div class="nav-title">Account</div>
+<nav class="nav">
+<a href="../public/home.html">School Website</a>
+<a href="../../index.html">Login Page</a>
+</nav>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div><h1>Attendance Management</h1><p>Mark student attendance and manage your leave requests.</p></div>
+<div class="profile">Teacher: Priya Sharma</div>
+</header>
+
+<section class="stats">
+<div class="stat"><span>Students Listed</span><strong id="total">8</strong></div>
+<div class="stat"><span>Present Today</span><strong id="presentCount">0</strong></div>
+<div class="stat"><span>Absent Today</span><strong id="absentCount">0</strong></div>
+<div class="stat"><span>Attendance Rate</span><strong id="rate">0%</strong></div>
+</section>
+
+<section class="panel">
+<div class="panel-head">
+<h2>Mark Student Attendance</h2>
+<button class="btn primary" onclick="saveAttendance()">Save Attendance</button>
+</div>
+<div class="filters">
+<select id="classSelect" onchange="renderStudents()">
+<option>Class 6</option><option>Class 7</option><option>Class 8</option>
+</select>
+<input type="date" id="attendanceDate" onchange="renderStudents()">
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Roll No.</th><th>Student Name</th><th>Attendance Status</th></tr></thead>
+<tbody id="studentRows"></tbody>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<div class="panel-head">
+<h2>Attendance History</h2>
+<span style="font-size:12px;color:#718096">Saved demo records</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Date</th><th>Class</th><th>Total Students</th><th>Present</th><th>Absent</th><th>Rate</th></tr></thead>
+<tbody id="historyRows"></tbody>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<div class="panel-head">
+<h2>My Leave Requests</h2>
+<button class="btn primary" onclick="openLeave()">+ Apply for Leave</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>From Date</th><th>To Date</th><th>Reason</th><th>Applied On</th><th>Status</th></tr></thead>
+<tbody id="leaveRows"></tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+
+<div class="modal-bg" id="leaveModal">
+<div class="modal">
+<div class="modal-head"><h2>Apply for Leave</h2><button class="close" onclick="closeLeave()">✕</button></div>
+<form id="leaveForm">
+<div class="field"><label>Leave Type *</label>
+<select id="leaveType" required><option value="">Select leave type</option><option>Casual Leave</option><option>Medical Leave</option><option>Personal Leave</option><option>Other</option></select></div>
+<div class="field"><label>From Date *</label><input id="leaveFrom" type="date" required></div>
+<div class="field"><label>To Date *</label><input id="leaveTo" type="date" required></div>
+<div class="field"><label>Reason *</label><textarea id="leaveReason" required placeholder="Enter reason for leave"></textarea></div>
+<div class="form-actions"><button type="button" class="btn secondary" onclick="closeLeave()">Cancel</button><button class="btn primary" type="submit">Submit Request</button></div>
+</form>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const students=[
+{id:1,roll:"01",name:"Aarav Sharma",className:"Class 6"},
+{id:2,roll:"02",name:"Ananya Verma",className:"Class 6"},
+{id:3,roll:"03",name:"Rohan Patel",className:"Class 6"},
+{id:4,roll:"04",name:"Meera Singh",className:"Class 6"},
+{id:5,roll:"05",name:"Kabir Reddy",className:"Class 6"},
+{id:6,roll:"06",name:"Ishita Rao",className:"Class 6"},
+{id:7,roll:"07",name:"Arjun Kumar",className:"Class 6"},
+{id:8,roll:"08",name:"Diya Gupta",className:"Class 6"},
+{id:9,roll:"09",name:"Vivaan Das",className:"Class 7"},
+{id:10,roll:"10",name:"Sara Khan",className:"Class 7"},
+{id:11,roll:"11",name:"Aditya Roy",className:"Class 7"},
+{id:12,roll:"12",name:"Myra Nair",className:"Class 8"}
+];
+
+let records={};
+let leaves=[];
+try{records=JSON.parse(localStorage.getItem("dips_teacher_attendance")||"{}")}catch{records={}}
+try{leaves=JSON.parse(localStorage.getItem("dips_teacher_leaves")||"[]")}catch{leaves=[]}
+
+const today=new Date().toISOString().slice(0,10);
+document.getElementById("attendanceDate").value=today;
+
+function getKey(){return document.getElementById("classSelect").value+"_"+document.getElementById("attendanceDate").value}
+function currentStudents(){return students.filter(s=>s.className===document.getElementById("classSelect").value)}
+
+function renderStudents(){
+const key=getKey();
+const list=currentStudents();
+const saved=records[key]||{};
+document.getElementById("total").textContent=list.length;
+document.getElementById("studentRows").innerHTML=list.map(s=>{
+const status=saved[s.id]||"Present";
+return `<tr><td>${s.roll}</td><td><div class="student-name">${s.name}</div><div class="sub">${s.className}</div></td>
+<td><div class="actions">
+<button class="btn ${status==="Present"?"present":"secondary"}" onclick="setStatus(${s.id},'Present')">Present</button>
+<button class="btn ${status==="Absent"?"absent":"secondary"}" onclick="setStatus(${s.id},'Absent')">Absent</button>
+</div></td></tr>`;
+}).join("");
+updateStats();
+renderHistory();
+}
+
+function setStatus(id,status){
+const key=getKey();
+if(!records[key])records[key]={};
+records[key][id]=status;
+renderStudents();
+}
+
+function updateStats(){
+const list=currentStudents();
+const saved=records[getKey()]||{};
+const present=list.filter(s=>(saved[s.id]||"Present")==="Present").length;
+const absent=list.length-present;
+document.getElementById("presentCount").textContent=present;
+document.getElementById("absentCount").textContent=absent;
+document.getElementById("rate").textContent=list.length?Math.round(present/list.length*100)+"%":"0%";
+}
+
+function saveAttendance(){
+const key=getKey();
+if(!records[key])records[key]={};
+currentStudents().forEach(s=>{if(!records[key][s.id])records[key][s.id]="Present"});
+localStorage.setItem("dips_teacher_attendance",JSON.stringify(records));
+notify("Attendance saved successfully.");
+renderHistory();
+}
+
+function renderHistory(){
+const entries=Object.entries(records).sort((a,b)=>b[0].localeCompare(a[0]));
+document.getElementById("historyRows").innerHTML=entries.length?entries.map(([key,data])=>{
+const parts=key.split("_");
+const cls=parts[0],date=parts.slice(1).join("_");
+const list=students.filter(s=>s.className===cls);
+const present=list.filter(s=>data[s.id]==="Present").length;
+const absent=list.filter(s=>data[s.id]==="Absent").length;
+const rate=list.length?Math.round(present/list.length*100):0;
+return `<tr><td>${date}</td><td>${cls}</td><td>${list.length}</td><td>${present}</td><td>${absent}</td><td>${rate}%</td></tr>`;
+}).join(""):`<tr><td colspan="6" class="empty">No attendance records saved yet.</td></tr>`;
+}
+
+function openLeave(){
+document.getElementById("leaveForm").reset();
+document.getElementById("leaveModal").classList.add("show");
+}
+function closeLeave(){document.getElementById("leaveModal").classList.remove("show")}
+
+document.getElementById("leaveForm").addEventListener("submit",e=>{
+e.preventDefault();
+const from=document.getElementById("leaveFrom").value;
+const to=document.getElementById("leaveTo").value;
+if(to<from){notify("End date cannot be before start date.");return}
+leaves.unshift({
+type:document.getElementById("leaveType").value,
+from,to,
+reason:document.getElementById("leaveReason").value.trim(),
+applied:today,status:"Pending"
+});
+localStorage.setItem("dips_teacher_leaves",JSON.stringify(leaves));
+renderLeaves();closeLeave();notify("Leave request submitted.");
+});
+
+function renderLeaves(){
+document.getElementById("leaveRows").innerHTML=leaves.length?leaves.map(l=>`
+<tr><td>${l.from}</td><td>${l.to}</td><td>${l.type}: ${l.reason}</td><td>${l.applied}</td><td><span class="status ${l.status==="Pending"?"pending":l.status==="Rejected"?"rejected":""}">${l.status}</span></td></tr>
+`).join(""):`<tr><td colspan="5" class="empty">No leave requests submitted.</td></tr>`;
+}
+
+function notify(message){
+const t=document.getElementById("toast");t.textContent=message;t.style.display="block";
+setTimeout(()=>t.style.display="none",2500);
+}
+renderStudents();
+renderLeaves();
+</script>
+</body>
+</html>

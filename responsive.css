@@ -1,0 +1,53 @@
+/* DIPS RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .login-wrapper {
+    width: 100%;
+    padding: 25px 16px;
+  }
+
+  .login-box {
+    width: 100%;
+  }
+
+  .top-header {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e1e8ef;
+  }
+
+  .sidebar-link {
+    display: inline-block;
+  }
+
+  .main-content {
+    width: 100%;
+  }
+
+  .data-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .school-brand {
+    font-size: 17px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .login-intro h1 {
+    font-size: 34px;
+  }
+}

@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classwork | DIPS Student Portal</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#F1F5F8;color:#263746;font-family:Arial,sans-serif}
+    .layout{display:flex;min-height:100vh}
+    .sidebar{width:245px;background:#fff;border-right:1px solid #E1E8EF;padding:24px 15px;flex-shrink:0}
+    .brand{padding:0 12px 22px;border-bottom:1px solid #E1E8EF}
+    .brand h2{margin:0;color:#168C91;font-size:25px}
+    .brand p{font-size:12px;color:#718096;margin:5px 0 0}
+    .nav-title{font-size:11px;color:#9AA8B6;font-weight:700;margin:25px 12px 10px}
+    .nav-link{display:block;padding:12px 13px;border-radius:9px;text-decoration:none;color:#526477;font-size:14px;margin:4px 0}
+    .nav-link:hover,.nav-link.active{background:#DCEFF0;color:#168C91;font-weight:700}
+    .main{flex:1;min-width:0}
+    .topbar{height:72px;background:#fff;border-bottom:1px solid #E1E8EF;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+    .topbar h3{margin:0;font-size:17px}
+    .profile{display:flex;align-items:center;gap:10px}
+    .avatar{width:39px;height:39px;background:#DCEFF0;color:#168C91;border-radius:50%;display:grid;place-items:center;font-weight:700}
+    .profile strong{font-size:13px;display:block}
+    .profile small{font-size:11px;color:#718096}
+    .content{padding:28px;max-width:1450px;margin:auto}
+    .heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:23px}
+    .heading h1{font-size:26px;margin:0 0 7px}
+    .muted{color:#718096;font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+    .stat,.card{background:#fff;border:1px solid #E1E8EF;border-radius:13px;padding:20px}
+    .stat span{font-size:13px;color:#718096}
+    .stat strong{display:block;font-size:25px;margin:10px 0 5px}
+    .stat small{font-size:12px;color:#168C91}
+    .card{margin-bottom:19px}
+    .card-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+    .card-heading h2{font-size:17px;margin:0}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .tab{border:1px solid #DCE4EA;background:#fff;color:#526477;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:600}
+    .tab.active{background:#168C91;border-color:#168C91;color:#fff}
+    .work-list{display:grid;gap:12px}
+    .work-item{border:1px solid #E1E8EF;border-radius:11px;padding:16px;display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+    .work-item h3{font-size:14px;margin:0 0 7px}
+    .work-item p{font-size:12px;color:#718096;margin:4px 0}
+    .work-meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+    .badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+    .complete{background:#DFF4E9;color:#24845D}
+    .pending{background:#FFF2DF;color:#B87520}
+    .review{background:#DCEFF0;color:#168C91}
+    .overdue{background:#FCE7E7;color:#C34C4C}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:600px}
+    th,td{text-align:left;padding:14px;border-bottom:1px solid #E1E8EF;font-size:13px}
+    th{background:#F1F5F8;color:#526477}
+    td{color:#526477}
+    .note{background:#F2FAFA;border:1px solid #DCEFF0;border-radius:10px;padding:15px;color:#526477;font-size:13px;line-height:1.6}
+    .footer{text-align:center;padding:22px;color:#8A98A8;font-size:12px}
+    @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:750px){
+      .layout{display:block}
+      .sidebar{width:100%;padding:13px;border:0;border-bottom:1px solid #E1E8EF}
+      .brand{padding:0 8px 12px}
+      .sidebar nav{display:flex;overflow-x:auto;gap:5px;padding-top:10px}
+      .nav-title{display:none}
+      .nav-link{white-space:nowrap;padding:10px}
+      .topbar{height:65px;padding:0 15px}
+      .content{padding:17px}
+    }
+    @media(max-width:500px){.stat{padding:13px}.stat strong{font-size:21px}.work-item{align-items:flex-start}}
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>DIPS</h2>
+      <p>Student & Parent Portal</p>
+    </div>
+    <nav>
+      <div class="nav-title">STUDENT MENU</div>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="attendance.html" class="nav-link">Attendance</a>
+      <a href="fees.html" class="nav-link">Fees</a>
+      <a href="exams.html" class="nav-link">Exams & Marks</a>
+      <a href="syllabus.html" class="nav-link">Syllabus</a>
+      <a href="classwork.html" class="nav-link active">Classwork</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h3>Classwork & Practice</h3>
+      <div class="profile">
+        <div class="avatar">AM</div>
+        <div><strong>Aarav Mehta</strong><small>Class 6 - A</small></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="heading">
+        <div>
+          <h1>Classwork & Practice Work</h1>
+          <div class="muted">View daily classroom activities, homework and assignments.</div>
+        </div>
+        <div class="muted">Academic Session 2026–27</div>
+      </div>
+
+      <section class="stats">
+        <div class="stat">
+          <span>Total Assignments</span>
+          <strong>24</strong>
+          <small>Current session</small>
+        </div>
+        <div class="stat">
+          <span>Completed</span>
+          <strong>17</strong>
+          <small>Submitted assignments</small>
+        </div>
+        <div class="stat">
+          <span>Pending</span>
+          <strong>5</strong>
+          <small>Awaiting completion</small>
+        </div>
+        <div class="stat">
+          <span>Under Review</span>
+          <strong>2</strong>
+          <small>Teacher evaluation</small>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>My Assignments</h2>
+          <span class="muted">Latest activities</span>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" type="button" data-filter="all">All Work</button>
+          <button class="tab" type="button" data-filter="classwork">Classwork</button>
+          <button class="tab" type="button" data-filter="practice">Practice Work</button>
+          <button class="tab" type="button" data-filter="homework">Homework</button>
+        </div>
+
+        <div class="work-list" id="workList">
+
+          <article class="work-item" data-category="homework">
+            <div>
+              <h3>Mathematics - Exercise 5.2</h3>
+              <p>Teacher: R. Sharma · Assigned: 22 Dec 2026</p>
+              <p>Complete questions 1 to 10 in your notebook.</p>
+            </div>
+            <div class="work-meta">
+              <span class="badge pending">Pending</span>
+              <span class="muted">Due: 28 Dec 2026</span>
+            </div>
+          </article>
+
+          <article class="work-item" data-category="classwork">
+            <div>
+              <h3>English - Chapter 8 Notes</h3>
+              <p>Teacher: S. Mehta · Assigned: 20 Dec 2026</p>
+              <p>Write the chapter summary and new vocabulary.</p>
+            </div>
+            <div class="work-meta">
+              <span class="badge complete">Completed</span>
+              <span class="muted">Checked by teacher</span>
+            </div>
+          </article>
+
+          <article class="work-item" data-category="practice">
+            <div>
+              <h3>Science - Food and Nutrition Worksheet</h3>
+              <p>Teacher: P. Verma · Assigned: 19 Dec 2026</p>
+              <p>Complete the worksheet questions for revision.</p>
+            </div>
+            <div class="work-meta">
+              <span class="badge review">Under Review</span>
+              <span class="muted">Submitted: 21 Dec</span>
+            </div>
+          </article>
+
+          <article class="work-item" data-category="homework">
+            <div>
+              <h3>Hindi - पाठ अभ्यास</h3>
+              <p>Teacher: N. Gupta · Assigned: 18 Dec 2026</p>
+              <p>Complete the textbook exercise in your notebook.</p>
+            </div>
+            <div class="work-meta">
+              <span class="badge complete">Completed</span>
+              <span class="muted">Checked by teacher</span>
+            </div>
+          </article>
+
+          <article class="work-item" data-category="practice">
+            <div>
+              <h3>Mathematics - Multiplication Practice</h3>
+              <p>Teacher: R. Sharma · Assigned: 17 Dec 2026</p>
+              <p>Practice the given multiplication problems.</p>
+            </div>
+            <div class="work-meta">
+              <span class="badge overdue">Overdue</span>
+              <span class="muted">Due: 22 Dec 2026</span>
+            </div>
+          </article>
+
+          <article class="work-item" data-category="classwork">
+            <div>
+              <h3>Social Studies - Map Activity</h3>
+              <p>Teacher: A. Singh · Assigned: 16 Dec 2026</p>
+              <p>Complete the map activity discussed in class.</p>
+            </div>
+            <div class="work-meta">
+              <span class="badge complete">Completed</span>
+              <span class="muted">Checked by teacher</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <h2>Recent Classwork Updates</h2>
+          <span class="muted">Teacher shared updates</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Subject</th>
+                <th>Classwork Details</th>
+                <th>Teacher</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>24 Dec 2026</td>
+                <td>English</td>
+                <td>Reading and comprehension practice</td>
+                <td>S. Mehta</td>
+                <td><span class="badge complete">Completed</span></td>
+              </tr>
+              <tr>
+                <td>23 Dec 2026</td>
+                <td>Science</td>
+                <td>Revision of food components</td>
+                <td>P. Verma</td>
+                <td><span class="badge complete">Completed</span></td>
+              </tr>
+              <tr>
+                <td>22 Dec 2026</td>
+                <td>Mathematics</td>
+                <td>Fractions exercise</td>
+                <td>R. Sharma</td>
+                <td><span class="badge pending">Pending</span></td>
+              </tr>
+              <tr>
+                <td>21 Dec 2026</td>
+                <td>Hindi</td>
+                <td>Grammar practice</td>
+                <td>N. Gupta</td>
+                <td><span class="badge complete">Completed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading"><h2>Teacher Remarks</h2></div>
+        <div class="work-list">
+          <div class="work-item">
+            <div>
+              <h3>Mathematics</h3>
+              <p>R. Sharma · 20 December 2026</p>
+              <p>Continue practising the chapter exercises regularly.</p>
+            </div>
+            <span class="badge review">Feedback</span>
+          </div>
+          <div class="work-item">
+            <div>
+              <h3>English</h3>
+              <p>S. Mehta · 18 December 2026</p>
+              <p>Good participation in classroom reading activities.</p>
+            </div>
+            <span class="badge complete">Positive</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="note">
+        <strong>Note:</strong> All assignments, dates, teacher names and remarks are fictional demo data. In the live portal, approved class teacher updates will appear here for the respective student.
+      </div>
+
+    </div>
+
+    <footer class="footer">© 2026 DIPS School Management Portal · Student Panel</footer>
+  </main>
+</div>
+
+<script>
+  const filterButtons = document.querySelectorAll("[data-filter]");
+  const workItems = document.querySelectorAll("#workList .work-item");
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+
+      const filter = button.dataset.filter;
+
+      workItems.forEach(item => {
+        item.style.display =
+          filter === "all" || item.dataset.category === filter
+            ? "flex"
+            : "none";
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
